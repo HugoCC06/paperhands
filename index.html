@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paperhands: one chart a day</title>
+<meta name="description" content="A new stock chart every day. You get three trades. Beat the market, then share your score.">
+<meta property="og:title" content="Paperhands: one chart a day">
+<meta property="og:description" content="A new stock chart every day. You get three trades. Can you beat the market?">
+<meta name="theme-color" content="#2A2B6B">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='28' fill='%23FFD23F'/><path d='M18 68 L40 44 L56 58 L82 28' fill='none' stroke='%231C1D4D' stroke-width='11' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <a class="brand" href="./" aria-label="Paperhands home">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="28" fill="#FFD23F"/><path d="M18 68 L40 44 L56 58 L82 28" fill="none" stroke="#1C1D4D" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Paperhands</span>
+    </a>
+    <div class="top-right">
+      <span class="pill" id="streakPill" title="Days played in a row">🔥 <b id="streakNum">0</b></span>
+      <button class="round" id="helpBtn" aria-label="How to play">?</button>
+    </div>
+  </header>
+
+  <!-- HOME -->
+  <main class="screen" id="home">
+    <h1 class="hero">One chart a day.<br>Three trades.<br>Don't fold.</h1>
+    <div class="ticket">
+      <div class="ticket-row">
+        <span class="ticket-day" id="homeDay">Chart 1</span>
+        <span class="ticket-date" id="homeDate"></span>
+      </div>
+      <canvas id="teaser" height="110" aria-hidden="true"></canvas>
+      <p class="ticket-note" id="homeNote">Today's stock is hidden until you start. Everyone in the world gets the same one.</p>
+    </div>
+    <button class="big yellow" id="playBtn">Play today's chart</button>
+    <button class="big ghost" id="practiceHomeBtn">Practice on a random chart</button>
+    <p class="next" id="homeNext"></p>
+  </main>
+
+  <!-- GAME -->
+  <main class="screen hidden" id="game">
+    <div class="stock">
+      <div>
+        <div class="tick" id="gTicker">$MOON</div>
+        <div class="co" id="gName">Moonbase Logistics</div>
+      </div>
+      <div class="price-wrap">
+        <div class="price" id="gPrice">0.00</div>
+        <div class="mode" id="gMode">Daily</div>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <canvas id="chart"></canvas>
+      <div class="news" id="news" aria-live="polite"></div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><span>Your pot</span><b id="gValue">$10,000</b></div>
+      <div class="stat"><span>Buys left</span><b id="gBuys" class="dots"></b></div>
+      <div class="stat"><span>Time left</span><b id="gTime">0:36</b></div>
+    </div>
+
+    <button class="big trade buy" id="tradeBtn">Buy</button>
+    <p class="hint" id="gHint">Tap Buy to put your whole pot in. Tap Sell to cash out.</p>
+  </main>
+
+  <!-- RESULT -->
+  <main class="screen hidden" id="result">
+    <div class="res-head">
+      <div class="res-icon" id="rIcon">💎</div>
+      <div>
+        <div class="res-rank" id="rRank">Diamond hands</div>
+        <div class="res-sub" id="rSub">Chart 1</div>
+      </div>
+    </div>
+    <div class="res-big" id="rRet">+0.0%</div>
+    <div class="chart-card small"><canvas id="resChart"></canvas></div>
+    <div class="bars">
+      <div class="bar-row"><span>You</span><div class="bar"><i id="bYou"></i></div><b id="vYou"></b></div>
+      <div class="bar-row"><span>Buy and hold</span><div class="bar"><i id="bHold"></i></div><b id="vHold"></b></div>
+      <div class="bar-row"><span>Perfect trader</span><div class="bar"><i id="bBest"></i></div><b id="vBest"></b></div>
+    </div>
+    <p class="news-recap" id="rNews"></p>
+    <button class="big yellow" id="shareBtn">Share your score</button>
+    <button class="big ghost" id="practiceBtn">Practice on a random chart</button>
+    <p class="next" id="resNext"></p>
+    <div class="pro hidden" id="proCard">
+      <b>Paperhands Pro</b>
+      <p>Unlimited practice charts and your full stats, on this device, forever.</p>
+      <a class="big mint" id="proLink" target="_blank" rel="noopener">Get Pro</a>
+      <button class="link" id="codeBtn">I have a code</button>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <button class="link" id="statsBtn">Your stats</button>
+    <span>Fictional stocks. Not financial advice.</span>
+  </footer>
+
+  <!-- Ad slot: paste an ad network snippet inside this div when you're ready. -->
+  <div id="ad-slot"></div>
+</div>
+
+<!-- SHEETS -->
+<div class="sheet-wrap hidden" id="sheetWrap">
+  <div class="sheet" role="dialog" aria-modal="true" id="sheet">
+    <button class="round close" id="sheetClose" aria-label="Close">×</button>
+    <div id="sheetBody"></div>
+  </div>
+</div>
+<div class="toast hidden" id="toast"></div>
+
+<script src="config.js"></script>
+<script src="engine.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
