@@ -1,0 +1,92 @@
+AA|Alcoa|Materials|Aluminum|Pittsburgh, Pennsylvania|1888|William Oplinger|Aluminium producer that pioneered the industry
+AAL|American Airlines|Industrials|Passenger Airlines|Fort Worth, Texas|1926|Robert Isom|World's largest airline by fleet size
+AAP|Advance Auto Parts|Consumer Discretionary|Automotive Retail|Raleigh, North Carolina|1932|Shane O'Kelly|Auto parts retailer that fell behind its rivals
+ALK|Alaska Air Group|Industrials|Passenger Airlines|Seattle, Washington|1932|Ben Minicucci|West Coast airline that bought Hawaiian Airlines
+AMG|Affiliated Managers Group|Financials|Asset Management & Custody Banks|West Palm Beach, Florida|1993|Jay Horgen|Takes stakes in boutique investment firms
+AN|AutoNation|Consumer Discretionary|Automotive Retail|Fort Lauderdale, Florida|1996|Mike Manley|Largest US car dealership group
+ATI|ATI Inc.|Industrials|Aerospace & Defense|Dallas, Texas|1996|Kimberly Fields|Titanium and specialty alloys for jet engines
+AYI|Acuity Brands|Industrials|Electrical Components & Equipment|Atlanta, Georgia|2001|Neil Ashe|Lighting fixtures and building management
+BBWI|Bath & Body Works|Consumer Discretionary|Specialty Stores|Columbus, Ohio|1990|Daniel Heaf|Scented candles and body lotions, split from Victoria's Secret
+BIO|Bio-Rad Laboratories|Health Care|Life Sciences Tools & Services|Hercules, California|1952|Norman Schwartz|Lab instruments and clinical diagnostics
+BLDR|Builders FirstSource|Industrials|Building Products|Irving, Texas|1998|Peter Jackson|Lumber and building materials supplier to homebuilders
+BWA|BorgWarner|Consumer Discretionary|Automotive Parts & Equipment|Auburn Hills, Michigan|1928|Joseph Fadool|Turbochargers and EV drivetrain components
+CAG|Conagra Brands|Consumer Staples|Packaged Foods & Meats|Chicago, Illinois|1919|Sean Connolly|Frozen meals: Birds Eye, Healthy Choice, Slim Jim
+CE|Celanese|Materials|Specialty Chemicals|Irving, Texas|1918|Scott Richardson|Acetyl chemicals and engineered polymers
+CLF|Cleveland-Cliffs|Materials|Steel|Cleveland, Ohio|1847|Lourenco Goncalves|Iron ore miner turned flat-rolled steelmaker
+CNX|CNX Resources|Energy|Oil & Gas Exploration & Production|Canonsburg, Pennsylvania|1864|Alan Shepard|Appalachian natural gas producer
+COTY|Coty Inc.|Consumer Staples|Personal Care Products|New York City, New York|1904|Sue Nabi|Fragrances and cosmetics: CoverGirl, Gucci perfumes
+CPB|The Campbell's Company|Consumer Staples|Packaged Foods & Meats|Camden, New Jersey|1869|Mick Beekhuizen|Condensed soup cans immortalized by Andy Warhol
+CPRI|Capri Holdings|Consumer Discretionary|Apparel, Accessories & Luxury Goods|London, United Kingdom|1981|John Idol|Luxury fashion: Michael Kors, Jimmy Choo, Versace
+CZR|Caesars Entertainment|Consumer Discretionary|Casinos & Gaming|Reno, Nevada|1973|Tom Reeg|Largest US casino operator, plus sports betting
+DXC|DXC Technology|Information Technology|IT Consulting & Other Services|Ashburn, Virginia|2017|Raul Fernandez|IT services from the merger of CSC and HPE Enterprise Services
+EMN|Eastman Chemical|Materials|Specialty Chemicals|Kingsport, Tennessee|1920|Mark Costa|Specialty plastics and fibers, spun out of a camera company
+ENPH|Enphase Energy|Information Technology|Semiconductor Equipment|Fremont, California|2006|Badri Kothandaraman|Solar microinverters for rooftop panels
+EPAM|EPAM Systems|Information Technology|IT Consulting & Other Services|Newtown, Pennsylvania|1993|Balazs Fejes|Software engineering outsourcing with roots in Belarus
+ETSY|Etsy|Consumer Discretionary|Broadline Retail|Brooklyn, New York|2005|Kruti Patel Goyal|Online marketplace for handmade and vintage goods
+FLR|Fluor Corporation|Industrials|Construction & Engineering|Irving, Texas|1912|Jim Breuer|Engineering and construction for megaprojects
+FLS|Flowserve|Industrials|Industrial Machinery|Irving, Texas|1997|Scott Rowe|Industrial pumps, valves and seals
+FMC|FMC Corporation|Materials|Fertilizers & Agricultural Chemicals|Philadelphia, Pennsylvania|1883|Pierre Brondeau|Crop protection chemicals and insecticides
+FOSL|Fossil Group|Consumer Discretionary|Apparel, Accessories & Luxury Goods|Richardson, Texas|1984|Franco Fogliato|Fashion watches crushed by smartwatches
+FTI|TechnipFMC|Energy|Oil & Gas Equipment & Services|Houston, Texas|2017|Doug Pferdehirt|Subsea oil and gas production systems
+GHC|Graham Holdings|Consumer Discretionary|Education Services|Arlington, Virginia|1877|Tim O'Shaughnessy|Former owner of the Washington Post, now Kaplan education
+GME|GameStop|Consumer Discretionary|Computer & Electronics Retail|Grapevine, Texas|1984|Ryan Cohen|Video game retailer and 2021 meme stock
+GNW|Genworth Financial|Financials|Multi-line Insurance|Richmond, Virginia|2004|Tom McInerney|Mortgage and long-term care insurance, spun off from GE
+GT|Goodyear Tire & Rubber|Consumer Discretionary|Tires & Rubber|Akron, Ohio|1898|Mark Stewart|Tire maker famous for its blimp
+HOG|Harley-Davidson|Consumer Discretionary|Motorcycle Manufacturers|Milwaukee, Wisconsin|1903|Artie Starrs|Iconic American heavyweight motorcycles
+HP|Helmerich & Payne|Energy|Oil & Gas Drilling|Tulsa, Oklahoma|1920|John Lindsay|Land oil drilling rigs
+HRB|H&R Block|Consumer Discretionary|Specialized Consumer Services|Kansas City, Missouri|1955|Curtis Campbell|Tax preparation offices and software
+IPGP|IPG Photonics|Information Technology|Electronic Manufacturing Services|Marlborough, Massachusetts|1990|Mark Gitin|High-power fiber lasers
+JEF|Jefferies Financial Group|Financials|Investment Banking & Brokerage|New York City, New York|1962|Rich Handler|Mid-tier independent investment bank
+KMX|CarMax|Consumer Discretionary|Automotive Retail|Richmond, Virginia|1993|Bill Nash|Largest used car retailer, no-haggle prices
+KSS|Kohl's|Consumer Discretionary|Department Stores|Menomonee Falls, Wisconsin|1962|Michael Bender|Midwest department store chain and 2025 meme stock
+LKQ|LKQ Corporation|Consumer Discretionary|Distributors|Chicago, Illinois|1998|Justin Jude|Recycled and aftermarket auto parts
+LNC|Lincoln National|Financials|Life & Health Insurance|Radnor, Pennsylvania|1905|Ellen Cooper|Life insurance and annuities named after a president
+LUMN|Lumen Technologies|Communication Services|Alternative Carriers|Monroe, Louisiana|1930|Kate Johnson|Fiber networks, formerly CenturyLink
+LW|Lamb Weston|Consumer Staples|Packaged Foods & Meats|Eagle, Idaho|1950|Mike Smith|Frozen french fries for fast-food chains
+M|Macy's|Consumer Discretionary|Department Stores|New York City, New York|1858|Tony Spring|Department store behind the Thanksgiving Day Parade
+MAC|Macerich|Real Estate|Retail REITs|Santa Monica, California|1965|Jackson Hsieh|Shopping mall REIT
+MAT|Mattel|Consumer Discretionary|Leisure Products|El Segundo, California|1945|Ynon Kreiz|Toymaker behind Barbie and Hot Wheels
+MHK|Mohawk Industries|Consumer Discretionary|Home Furnishings|Calhoun, Georgia|1878|Jeff Lorberbaum|World's largest flooring manufacturer
+MKTX|MarketAxess|Financials|Financial Exchanges & Data|New York City, New York|2000|Chris Concannon|Electronic bond trading platform
+MOH|Molina Healthcare|Health Care|Managed Health Care|Long Beach, California|1980|Joseph Zubretsky|Medicaid managed care insurer
+MTCH|Match Group|Communication Services|Interactive Media & Services|Dallas, Texas|1995|Spencer Rascoff|Dating apps: Tinder, Hinge
+MUR|Murphy Oil|Energy|Oil & Gas Exploration & Production|Houston, Texas|1950|Eric Hambly|Offshore oil producer in the Gulf of Mexico
+NAVI|Navient|Financials|Consumer Finance|Herndon, Virginia|2014|David Yowan|Student loan servicer spun off from Sallie Mae
+NBR|Nabors Industries|Energy|Oil & Gas Drilling|Hamilton, Bermuda|1968|Anthony Petrello|One of the world's largest land drilling contractors
+NKTR|Nektar Therapeutics|Health Care|Biotechnology|San Francisco, California|1990|Howard Robin|Biotech working on immunology drugs
+NOV|NOV Inc.|Energy|Oil & Gas Equipment & Services|Houston, Texas|1862|Jose Bayardo|Drilling rig equipment, formerly National Oilwell Varco
+NWL|Newell Brands|Consumer Discretionary|Housewares & Specialties|Atlanta, Georgia|1903|Chris Peterson|Sharpie, Rubbermaid, Yankee Candle
+OGN|Organon|Health Care|Pharmaceuticals|Jersey City, New Jersey|2021|Kevin Ali|Women's health drugmaker spun off from Merck
+OI|O-I Glass|Materials|Metal, Glass & Plastic Containers|Perrysburg, Ohio|1903|Gordon Hardie|World's largest glass bottle maker
+PAYC|Paycom|Industrials|Human Resource & Employment Services|Oklahoma City, Oklahoma|1998|Chad Richison|Payroll and HR software
+PBI|Pitney Bowes|Industrials|Commercial Services & Supplies|Stamford, Connecticut|1920|Kurt Wolf|Postage meters and mailing equipment
+PENN|PENN Entertainment|Consumer Discretionary|Casinos & Gaming|Wyomissing, Pennsylvania|1972|Jay Snowden|Regional casinos and online sports betting (ESPN Bet)
+POOL|Pool Corporation|Consumer Discretionary|Distributors|Covington, Louisiana|1993|Peter Arvan|Largest distributor of swimming pool supplies
+PRGO|Perrigo|Health Care|Pharmaceuticals|Dublin, Ireland|1887|Patrick Lockwood-Taylor|Store-brand over-the-counter medicines
+PVH|PVH Corp.|Consumer Discretionary|Apparel, Accessories & Luxury Goods|New York City, New York|1881|Stefan Larsson|Clothing brands Calvin Klein and Tommy Hilfiger
+R|Ryder System|Industrials|Cargo Ground Transportation|Miami, Florida|1933|Robert Sanchez|Truck leasing and logistics with yellow trucks
+RHI|Robert Half|Industrials|Human Resource & Employment Services|Menlo Park, California|1948|Keith Waddell|Staffing agency for accounting and finance
+RIG|Transocean|Energy|Oil & Gas Drilling|Steinhausen, Switzerland|1953|Keelan Adamson|Offshore deepwater drilling rigs, of Deepwater Horizon infamy
+RRC|Range Resources|Energy|Oil & Gas Exploration & Production|Fort Worth, Texas|1976|Dennis Degner|Pioneer of the Marcellus shale gas play
+SE|Sea Limited|Consumer Discretionary|Broadline Retail|Singapore|2009|Forrest Li|Southeast Asian e-commerce (Shopee), gaming and fintech
+SEDG|SolarEdge|Information Technology|Semiconductor Equipment|Herzliya, Israel|2006|Shuki Nir|Solar power optimizers and inverters
+SIG|Signet Jewelers|Consumer Discretionary|Specialty Stores|Hamilton, Bermuda|1950|J.K. Symancyk|World's largest diamond jewelry retailer: Kay, Zales
+SLG|SL Green Realty|Real Estate|Office REITs|New York City, New York|1980|Marc Holliday|Largest Manhattan office landlord
+SLM|SLM Corporation|Financials|Consumer Finance|Newark, Delaware|1972|Jonathan Witter|Private student loans, known as Sallie Mae
+TAP|Molson Coors|Consumer Staples|Brewers|Golden, Colorado|1873|Rahul Goyal|Brewer of Coors Light and Miller Lite
+TDC|Teradata|Information Technology|Application Software|San Diego, California|1979|Steve McMillan|Data warehousing software
+TFX|Teleflex|Health Care|Health Care Equipment|Wayne, Pennsylvania|1943|Liam Kelly|Medical devices like catheters
+THC|Tenet Healthcare|Health Care|Health Care Facilities|Dallas, Texas|1967|Saum Sutaria|Hospital and ambulatory surgery center operator
+TRIP|Tripadvisor|Communication Services|Interactive Media & Services|Needham, Massachusetts|2000|Matt Goldberg|Travel reviews site with an owl logo
+TTD|The Trade Desk|Communication Services|Advertising|Ventura, California|2009|Jeff Green|Demand-side platform for programmatic advertising
+UAA|Under Armour|Consumer Discretionary|Apparel, Accessories & Luxury Goods|Baltimore, Maryland|1996|Kevin Plank|Athletic apparel brand built on performance shirts
+UNM|Unum Group|Financials|Life & Health Insurance|Chattanooga, Tennessee|1848|Rick McKenney|Disability and supplemental workplace insurance
+URBN|Urban Outfitters|Consumer Discretionary|Apparel Retail|Philadelphia, Pennsylvania|1970|Richard Hayne|Retailer behind Anthropologie and Free People
+VFC|VF Corporation|Consumer Discretionary|Apparel, Accessories & Luxury Goods|Denver, Colorado|1899|Bracken Darrell|Outdoor brands: The North Face, Vans, Timberland
+VNO|Vornado Realty Trust|Real Estate|Office REITs|New York City, New York|1982|Steven Roth|Manhattan office and retail landlord
+WHR|Whirlpool|Consumer Discretionary|Household Appliances|Benton Harbor, Michigan|1911|Marc Bitzer|World's largest home appliance maker
+WU|Western Union|Financials|Transaction & Payment Processing|Denver, Colorado|1851|Devin McGranahan|Cross-border money transfers, once a telegraph company
+XRAY|Dentsply Sirona|Health Care|Health Care Supplies|Charlotte, North Carolina|1899|Dan Scavilla|World's largest dental products maker
+XRX|Xerox|Information Technology|Technology Hardware, Storage & Peripherals|Norwalk, Connecticut|1906|Steve Bandrowczak|Photocopier pioneer whose name became a verb
+ZION|Zions Bancorporation|Financials|Regional Banks|Salt Lake City, Utah|1873|Harris Simmons|Utah-based regional bank
+CTVA|Corteva|Materials|Fertilizers & Agricultural Chemicals|Indianapolis, Indiana|2019|Chuck Magro|Seeds and crop protection spun off from DowDuPont

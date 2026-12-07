@@ -1,0 +1,495 @@
+A|Padraig McDonnell|Lab instruments, software and consumables for life-science and chemical analysis
+AAPL|Tim Cook|Consumer electronics maker behind smartphones, laptops, wearables and an App Store
+ABBV|Robert Michael|Drugmaker best known for Humira, Skyrizi and Rinvoq
+ABNB|Brian Chesky|Online marketplace for short-term home stays and experiences
+ABT|Robert Ford|Diversified healthcare: diagnostics, medical devices, nutrition (Similac, Ensure)
+ACGL|Nicolas Papadopoulo|Bermuda-based specialty insurer and reinsurer
+ACN|Julie Sweet|Global IT services and management consulting giant
+ADBE|Shantanu Narayen|Creative and document software: Photoshop, Acrobat, Premiere
+ADI|Vincent Roche|Analog, mixed-signal and power-management chips
+ADM|Juan Luciano|Agricultural commodity processor and trader (grains, oilseeds)
+ADP|Maria Black|Payroll and HR outsourcing services
+ADSK|Andrew Anagnost|Design software for architects and engineers, maker of AutoCAD
+AEE|Martin Lyons|Electric and gas utility serving Missouri and Illinois
+AEP|Bill Fehrman|One of the largest US electric utilities, across 11 states
+AES|Andrés Gluski|Global power generation and utility company with a big renewables push
+AFL|Dan Amos|Supplemental insurance company famous for its duck mascot
+AIG|Peter Zaffino|Global commercial and property-casualty insurer, bailed out in 2008
+AIZ|Keith Demmings|Insurance for phones, cars and housing, sold through partners
+AJG|Patrick Gallagher|Insurance brokerage and risk-management services
+AKAM|Tom Leighton|Content delivery network and cybersecurity services
+ALB|Kent Masters|Largest lithium producer for EV batteries
+ALGN|Joe Hogan|Maker of clear teeth aligners (Invisalign)
+ALL|Tom Wilson|Car and home insurer — "You're in good hands"
+ALLE|John Stone|Door locks and security hardware (Schlage)
+AMAT|Gary Dickerson|Largest maker of semiconductor manufacturing equipment
+AMCR|Peter Konieczny|Flexible and rigid plastic packaging
+AMD|Lisa Su|Chip designer of CPUs and GPUs, Nvidia and Intel rival
+AME|David Zapico|Electronic instruments and electromechanical devices
+AMGN|Robert Bradway|One of the largest biotech companies
+AMP|Jim Cracchiolo|Wealth management and financial planning
+AMT|Steven Vondran|REIT that owns cell phone towers worldwide
+AMZN|Andy Jassy|E-commerce and cloud computing giant
+ANET|Jayshree Ullal|High-speed data-center networking switches
+AON|Greg Case|Global insurance brokerage and risk consulting
+AOS|Steve Shafer|Water heaters and boilers
+APA|John Christmann|Oil and gas exploration in the US Permian, Egypt and North Sea
+APD|Eduardo Menezes|Industrial gases like hydrogen, oxygen and nitrogen
+APH|Adam Norwitt|Electronic connectors, sensors and cables
+APO|Marc Rowan|Alternative asset manager focused on private credit
+APP|Adam Foroughi|Mobile app advertising technology platform
+APTV|Kevin Clark|Auto parts: vehicle electrical architecture and software
+ARE|Peter Moglia|REIT owning life-science lab campuses
+ARES|Michael Arougheti|Alternative asset manager known for private credit
+ATO|Kevin Akers|Pure-play natural gas distribution utility based in Texas
+AVGO|Hock Tan|Chips and infrastructure software, bought VMware
+AVY|Deon Stander|Labels, adhesive materials and RFID tags
+AWK|John Griffith|Largest publicly traded US water utility
+AXON|Rick Smith|Taser stun guns and police body cameras
+AXP|Stephen Squeri|Premium credit card issuer and payment network
+AZO|Phil Daniele|Auto parts retailer
+BA|Kelly Ortberg|Commercial jets, defense and space — makes the 737
+BAC|Brian Moynihan|Second-largest US bank
+BALL|Ron Lewis|Aluminium beverage cans
+BAX|Andrew Hider|Hospital products: IV solutions, infusion pumps
+BBY|Corie Barry|Consumer electronics retailer
+BDX|Tom Polen|Medical technology: syringes, needles and diagnostics
+BE|KR Sridhar|Solid-oxide fuel cells for on-site power
+BEN|Jenny Johnson|Asset manager behind Templeton and Legg Mason
+BF-B|Lawson Whiting|Spirits maker behind Jack Daniel's
+BG|Greg Heckman|Agribusiness and oilseed processor
+BIIB|Christopher Viehbacher|Biotech focused on neuroscience and multiple sclerosis drugs
+BKNG|Glenn Fogel|Online travel agency owning Priceline, Kayak and OpenTable
+BKR|Lorenzo Simonelli|Oilfield services and energy equipment
+BLK|Larry Fink|World's largest asset manager, behind iShares ETFs
+BMY|Christopher Boerner|Pharma company behind Eliquis and Opdivo
+BNY|Robin Vince|Oldest US bank, custody and asset-servicing giant
+BR|Tim Gokey|Investor communications and fintech processing
+BRK-B|Greg Abel|Omaha conglomerate built by Warren Buffett
+BRO|J. Powell Brown|Insurance brokerage based in Florida
+BSX|Mike Mahoney|Medical devices for cardiology and minimally invasive surgery
+BX|Stephen Schwarzman|World's largest alternative asset manager
+BXP|Owen Thomas|Premier office REIT (formerly Boston Properties)
+C|Jane Fraser|Global bank with big international presence
+CAH|Jason Hollar|Drug distribution and medical products
+CARR|David Gitlin|HVAC and refrigeration equipment
+CASY|Darren Rebelez|Midwest convenience store chain famous for pizza
+CAT|Joe Creed|Yellow construction and mining machinery
+CB|Evan Greenberg|World's largest publicly traded P&C insurer
+CBOE|Craig Donohue|Options exchange that runs the VIX
+CBRE|Bob Sulentic|World's largest commercial real estate services firm
+CCI|Christian Hillabrant|REIT owning cell towers and fiber in the US
+CCL|Josh Weinstein|World's largest cruise ship operator
+CDNS|Anirudh Devgan|Chip design (EDA) software
+CDW|Christine Leahy|IT products and services reseller
+CEG|Joe Dominguez|Largest US nuclear power fleet operator
+CF|Tony Will|Nitrogen fertilizer producer
+CFG|Bruce Van Saun|Regional bank headquartered in Providence
+CHD|Rick Dierker|Consumer products: Arm & Hammer baking soda
+CHRW|Dave Bozeman|Freight brokerage and logistics
+CHTR|Chris Winfrey|Cable and broadband provider operating as Spectrum
+CI|David Cordani|Health insurer and pharmacy benefit manager (Express Scripts)
+CIEN|Gary Smith|Optical networking equipment
+CINF|Steve Spray|Property-casualty insurer based in Ohio
+CL|Noel Wallace|Toothpaste, soap and pet food (Hill's)
+CLX|Linda Rendle|Bleach, cleaning products, Glad bags and Kingsford charcoal
+CMCSA|Brian Roberts|Cable giant that owns NBCUniversal
+CME|Terry Duffy|World's largest derivatives exchange, in Chicago
+CMG|Scott Boatwright|Fast-casual burrito chain
+CMI|Jennifer Rumsey|Diesel and natural gas engines
+CMS|Garrick Rochow|Michigan electric and gas utility
+CNC|Sarah London|Medicaid-focused managed care insurer
+CNP|Jason Wells|Houston electric and gas utility
+COF|Richard Fairbank|Credit card bank that bought Discover — "What's in your wallet?"
+COHR|Jim Anderson|Lasers, optical networking and materials
+COIN|Brian Armstrong|Largest US crypto exchange
+COO|Al White|Contact lenses and fertility products
+COP|Ryan Lance|Largest independent oil and gas producer
+COR|Robert Mauch|Pharmaceutical wholesale distributor (formerly AmerisourceBergen)
+COST|Ron Vachris|Membership warehouse club famous for its $1.50 hot dog
+CPAY|Ron Clarke|Business payments and fuel cards (formerly Fleetcor)
+CPRT|Jeff Liaw|Online salvage vehicle auctions
+CPT|Ric Campo|Apartment REIT focused on the Sun Belt
+CRH|Jim Mintern|Building materials: cement, aggregates, asphalt
+CRL|Jim Foster|Lab animal models and drug-research services
+CRM|Marc Benioff|Cloud CRM software giant
+CRWD|George Kurtz|Cloud endpoint security — caused a 2024 global IT outage
+CSCO|Chuck Robbins|Networking hardware: routers and switches
+CSGP|Andy Florance|Commercial real estate data, owns Apartments.com and Homes.com
+CSX|Steve Angel|Eastern US freight railroad
+CTAS|Todd Schneider|Uniform rental and facility services
+CTSH|Ravi Kumar S|IT services and outsourcing
+CVNA|Ernie Garcia III|Online used car retailer with car vending machines
+CVS|David Joyner|Pharmacy chain that owns Aetna
+CVX|Mike Wirth|Integrated oil major that bought Hess
+D|Bob Blue|Virginia and Carolinas electric utility
+DAL|Ed Bastian|Atlanta-based airline
+DASH|Tony Xu|Food delivery app
+DD|Lori Koch|Specialty materials and chemicals
+DDOG|Olivier Pomel|Cloud monitoring and observability software
+DE|John May|Green tractors and farm equipment
+DECK|Stefano Caroti|Footwear behind Hoka and UGG
+DELL|Michael Dell|PCs and AI servers
+DG|Todd Vasos|Rural discount store chain
+DGX|Jim Davis|Medical lab testing
+DHI|Paul Romanowski|Largest US homebuilder by volume
+DHR|Rainer Blair|Life sciences and diagnostics conglomerate
+DIS|Josh D'Amaro|Entertainment giant: theme parks, Marvel, Pixar, ESPN
+DLR|Andy Power|Data-center REIT
+DLTR|Mike Creedon|Discount variety store chain
+DOC|Scott Brinker|Healthcare REIT: medical offices and labs
+DOV|Richard Tobin|Diversified industrial equipment maker
+DOW|Jim Fitterling|Commodity chemicals and plastics
+DPZ|Russell Weiner|World's largest pizza delivery chain
+DRI|Rick Cardenas|Restaurant operator of Olive Garden and LongHorn Steakhouse
+DTE|Joi Harris|Detroit electric and gas utility
+DUK|Harry Sideris|Carolinas-based electric utility giant
+DVA|Javier Rodriguez|Kidney dialysis provider
+DVN|Clay Gaspar|Oil and gas producer in the Permian and Delaware basins
+DXCM|Jake Leach|Continuous glucose monitors for diabetes
+EBAY|Jamie Iannone|Online auction and marketplace pioneer
+ECHO|Hamid Akhavan|Satellite TV and wireless, owner of Dish and Boost Mobile
+ECL|Christophe Beck|Water treatment, cleaning and sanitation services
+ED|Tim Cawley|New York City electric, gas and steam utility
+EFX|Mark Begor|Credit reporting bureau, hacked in 2017
+EG|Jim Williamson|Global reinsurance and insurance
+EIX|Pedro Pizarro|Southern California electric utility
+EL|Stéphane de La Faverie|Prestige cosmetics: MAC, Clinique, La Mer
+ELV|Gail Boudreaux|Blue Cross health insurer (formerly Anthem)
+EME|Tony Guzzi|Electrical and mechanical construction contractor
+EMR|Lal Karsanbhai|Industrial automation and control systems
+EOG|Ezra Yacob|Shale oil and gas producer
+EQIX|Adaire Fox-Martin|World's largest data-center and interconnection REIT
+EQT|Toby Rice|Largest US natural gas producer, in Appalachia
+ERIE|Brian Bolash|Insurance management company in Pennsylvania
+ES|Joe Nolan|New England electric and gas utility
+ESS|Angela Kleiman|West Coast apartment REIT
+ETN|Paulo Ruiz|Power management and electrical equipment
+ETR|Drew Marsh|Gulf South electric utility with nuclear plants
+EVRG|David Campbell|Kansas and Missouri electric utility
+EW|Bernard Zovighian|Heart valve replacement devices
+EXC|Calvin Butler|Largest US utility by customers (ComEd, PECO, BGE)
+EXE|Nick Dell'Osso|Largest US natural gas producer, formed by a 2024 merger
+EXPD|Daniel Wall|Freight forwarding and customs brokerage
+EXPE|Ariane Gorin|Online travel agency owning Vrbo and Hotels.com
+EXR|Joe Margolis|Self-storage REIT
+F|Jim Farley|Detroit automaker behind the F-150 and Mustang
+FANG|Kaes Van't Hof|Permian Basin oil producer
+FAST|Dan Florness|Industrial fasteners and supplies distributor
+FCX|Kathleen Quirk|Copper and gold miner (Grasberg)
+FDS|Sanoke Viswanathan|Financial data and analytics terminals
+FDX|Raj Subramaniam|Overnight package delivery and logistics
+FE|Brian Tierney|Ohio-based electric utility
+FERG|Kevin Murphy|Plumbing and HVAC products distributor
+FFIV|François Locoh-Donou|Application delivery and security networking
+FICO|Will Lansing|The credit scoring company
+FIS|Stephanie Ferris|Banking and payments technology
+FISV|Mike Lyons|Payments and banking tech, owns Clover
+FITB|Tim Spence|Cincinnati-based regional bank
+FIX|Brian Lane|Mechanical HVAC and electrical contractor
+FLEX|Revathi Advaithi|Contract electronics manufacturer
+FOXA|Lachlan Murdoch|TV network and cable news broadcaster
+FRT|Don Wood|Shopping center REIT
+FSLR|Mark Widmar|US solar panel manufacturer (thin film)
+FTNT|Ken Xie|Network security firewalls
+FTV|Olumide Soroye|Industrial technology and instruments
+GD|Phebe Novakovic|Defense: submarines, tanks and Gulfstream jets
+GDDY|Aman Bhutani|Website domains and hosting
+GE|Larry Culp|Jet engine maker
+GEHC|Peter Arduini|Medical imaging: MRI, CT and ultrasound
+GEN|Vincent Pilette|Consumer cybersecurity: Norton, Avast, LifeLock
+GEV|Scott Strazik|Gas turbines, wind turbines and grid equipment, spun off in 2024
+GILD|Daniel O'Day|HIV and antiviral drugs
+GIS|Jeff Harmening|Cheerios, Pillsbury and Häagen-Dazs
+GL|Frank Svoboda|Life and health insurer based in Texas
+GLW|Wendell Weeks|Specialty glass for phones (Gorilla Glass) and fiber optics
+GM|Mary Barra|Largest US automaker: Chevrolet, Cadillac, GMC
+GNRC|Aaron Jagdfeld|Home standby generators
+GOOGL|Sundar Pichai|Search, YouTube, Android and cloud
+GPC|Will Stengel|Auto parts distributor (NAPA)
+GPN|Cameron Bready|Merchant payments processing
+GRMN|Cliff Pemble|GPS devices and fitness watches
+GS|David Solomon|Top investment bank
+GWW|D.G. Macpherson|Industrial supplies distributor
+HAL|Jeff Miller|Oilfield services — fracking
+HAS|Chris Cocks|Toys and games: Monopoly, Transformers, Magic: The Gathering
+HBAN|Steve Steinour|Ohio-based regional bank
+HCA|Sam Hazen|Largest US hospital operator
+HD|Ted Decker|Largest home improvement retailer
+HIG|Chris Swift|Insurer with a stag logo
+HII|Chris Kastner|Largest US military shipbuilder
+HLT|Chris Nassetta|Hotel company: Waldorf Astoria, Hampton
+HON|Vimal Kapur|Industrial conglomerate: automation and building tech
+HOOD|Vlad Tenev|Commission-free trading app
+HPE|Antonio Neri|Enterprise servers, storage and networking
+HPQ|Enrique Lores|PCs and printers
+HRL|Jeff Ettinger|Spam, Skippy and Jennie-O
+HSIC|Stanley Bergman|Dental and medical supplies distributor
+HST|Jim Risoleo|Largest lodging REIT
+HSY|Kirk Tanner|Chocolate maker in Pennsylvania
+HUBB|Gerben Bakker|Electrical and utility products
+HUM|Jim Rechtin|Medicare Advantage health insurer
+HWM|John Plant|Engineered metal parts for jet engines
+IBKR|Milan Galik|Electronic brokerage for active traders
+IBM|Arvind Krishna|Century-old tech firm: mainframes, hybrid cloud, consulting
+ICE|Jeff Sprecher|Exchange operator that owns the NYSE
+IDXX|Jay Mazelsky|Veterinary diagnostics
+IEX|Eric Ashleman|Pumps, flow meters and fluidics
+IFF|Erik Fyrwald|Flavors, fragrances and food ingredients
+ILMN|Jacob Thaysen|DNA sequencing machines
+INCY|Bill Meury|Biotech behind Jakafi
+INTC|Lip-Bu Tan|Chipmaker and foundry, long the PC CPU leader
+INTU|Sasan Goodarzi|TurboTax, QuickBooks and Credit Karma
+INVH|Dallas Tanner|Largest single-family home rental REIT
+IP|Andy Silvernail|Paper packaging and corrugated boxes
+IQV|Ari Bousbib|Clinical research and healthcare data
+IR|Vicente Reynal|Compressors, pumps and vacuum equipment
+IRM|William Meaney|Records storage boxes and data centers
+ISRG|Dave Rosa|Surgical robots (da Vinci)
+IT|Gene Hall|IT research and advisory (Magic Quadrant)
+ITW|Chris O'Herlihy|Diversified manufacturer of industrial tools
+IVZ|Andrew Schlossberg|Asset manager behind the QQQ ETF
+J|Bob Pragada|Engineering and consulting services
+JBHT|Shelley Simpson|Intermodal trucking company
+JBL|Mike Dastoor|Contract electronics manufacturer
+JCI|Joakim Weidemanis|Building HVAC, controls and fire safety
+JKHY|Greg Adelson|Core banking software for community banks
+JNJ|Joaquin Duato|Pharma and medical devices — sold off Band-Aid unit as Kenvue
+JPM|Jamie Dimon|Largest US bank
+KDP|Tim Cofer|Coffee pods and soft drinks
+KEY|Chris Gorman|Cleveland-based regional bank
+KEYS|Satish Dhanasekaran|Electronic test and measurement
+KHC|Carlos Abrams-Rivera|Ketchup, mac & cheese and Oscar Mayer
+KIM|Conor Flynn|Open-air shopping center REIT
+KKR|Joe Bae & Scott Nuttall|Private equity pioneer famous for leveraged buyouts
+KLAC|Rick Wallace|Chip inspection and process-control equipment
+KMB|Mike Hsu|Huggies, Kleenex and Scott
+KMI|Kim Dang|Natural gas pipelines
+KO|Henrique Braun|World's largest soft drink company
+KR|Ron Sargent|Largest US supermarket chain
+L|Ben Tisch|Conglomerate: insurance, hotels and pipelines
+LDOS|Tom Bell|Defense and government IT services
+LEN|Stuart Miller|Major homebuilder based in Miami
+LH|Adam Schechter|Clinical lab testing
+LHX|Chris Kubasik|Defense electronics and communications
+LII|Alok Maskara|Heating and air conditioning
+LIN|Sanjiv Lamba|World's largest industrial gas company
+LITE|Michael Hurlston|Optical and photonic components
+LLY|David Ricks|Drugmaker behind Mounjaro and Zepbound
+LMT|Jim Taiclet|Largest defense contractor: F-35 fighter jet
+LNT|Lisa Barton|Iowa and Wisconsin utility
+LOW|Marvin Ellison|Second-largest home improvement retailer
+LRCX|Tim Archer|Wafer etch and deposition equipment
+LULU|Calvin McDonald|Premium yoga and athleisure apparel
+LUV|Bob Jordan|Low-cost airline famous for open seating
+LVS|Robert Goldstein|Casino resorts in Macau and Singapore
+LYB|Peter Vanacker|Plastics and chemicals
+LYV|Michael Rapino|Concert promoter and owner of Ticketmaster
+MA|Michael Miebach|Global card payment network
+MAA|Brad Hill|Sun Belt apartment REIT
+MAR|Anthony Capuano|World's largest hotel company
+MAS|Jon Nudi|Paint (Behr) and plumbing fixtures (Delta faucets)
+MCD|Chris Kempczinski|World's largest fast-food burger chain
+MCHP|Steve Sanghi|Microcontrollers and analog chips
+MCK|Brian Tyler|Largest drug distributor
+MCO|Rob Fauber|Credit rating agency
+MDLZ|Dirk Van de Put|Snack maker: Oreo, Cadbury, Toblerone
+MDT|Geoff Martha|Largest medical device company, Irish-domiciled
+MET|Michel Khalaf|Life insurance giant
+META|Mark Zuckerberg|Social media: Facebook, Instagram, WhatsApp
+MGM|Bill Hornbuckle|Las Vegas casino resorts
+MKC|Brendan Foley|Spices and seasonings
+MLM|Ward Nye|Construction aggregates and cement
+MMM|Bill Brown|Post-it notes, Scotch tape and N95 masks
+MNST|Hilton Schlosberg|Energy drinks with a claw-mark logo
+MO|Billy Gifford|Marlboro cigarettes in the US
+MOS|Bruce Bodine|Potash and phosphate fertilizers
+MPC|Maryann Mannen|Largest US oil refiner
+MPWR|Michael Hsing|Power management chips
+MRK|Rob Davis|Pharma giant behind Keytruda
+MRNA|Stéphane Bancel|mRNA vaccines
+MRSH|John Doyle|World's largest insurance broker and consultancy
+MRVL|Matt Murphy|Data infrastructure chips and custom AI silicon
+MS|Ted Pick|Investment bank and wealth manager
+MSCI|Henry Fernandez|Stock indexes and portfolio analytics
+MSFT|Satya Nadella|Windows, Office, Azure and Xbox
+MSI|Greg Brown|Police and first-responder radios
+MTB|René Jones|Buffalo-based regional bank
+MTD|Patrick Kaltenbach|Precision lab balances and scales
+MU|Sanjay Mehrotra|Memory chips: DRAM and NAND
+NCLH|John Chidsey|Cruise line operator
+NDAQ|Adena Friedman|Stock exchange operator and fintech
+NDSN|Sundaram Nagarajan|Precision dispensing equipment
+NEE|John Ketchum|World's largest producer of wind and solar energy
+NEM|Natascha Viljoen|World's largest gold miner
+NFLX|Ted Sarandos & Greg Peters|Streaming video service
+NI|Lloyd Yates|Indiana and Ohio gas and electric utility
+NKE|Elliott Hill|World's largest sportswear brand — "Just Do It"
+NOC|Kathy Warden|Defense: B-21 stealth bomber
+NOW|Bill McDermott|IT workflow automation software
+NRG|Larry Coben|Power generation and retail electricity in Texas
+NSC|Mark George|Eastern US freight railroad
+NTAP|George Kurian|Data storage systems
+NTRS|Michael O'Grady|Chicago wealth management and custody bank
+NUE|Leon Topalian|Largest US steelmaker, using electric arc furnaces
+NVDA|Jensen Huang|GPU designer powering the AI boom
+NVR|Paul Saville|Homebuilder (Ryan Homes)
+NWSA|Robert Thomson|Newspapers: Wall Street Journal, The Times
+NXPI|Rafael Sotomayor|Automotive and industrial chips, Dutch-based
+O|Sumit Roy|"The Monthly Dividend Company" net-lease REIT
+OKE|Pierce Norton|Natural gas liquids pipelines
+OKTA|Todd McKinnon|Identity and login management software
+OMC|John Wren|Advertising holding company
+ON|Hassane El-Khoury|Power and sensing chips for cars
+ORCL|Clay Magouyrk & Mike Sicilia|Database software and cloud infrastructure
+ORLY|Brad Beckham|Auto parts retailer
+OTIS|Judy Marks|World's largest elevator and escalator maker
+OXY|Vicki Hollub|Oil producer backed by Berkshire Hathaway
+PANW|Nikesh Arora|Cybersecurity firewalls and platforms
+PAYX|John Gibson|Payroll services for small businesses
+PCAR|Preston Feight|Heavy trucks: Kenworth, Peterbilt, DAF
+PCG|Patti Poppe|California utility that went bankrupt over wildfires
+PEG|Ralph LaRossa|New Jersey electric and gas utility
+PEP|Ramon Laguarta|Soft drinks and Frito-Lay snacks
+PFE|Albert Bourla|Pharma giant that made a COVID vaccine
+PFG|Deanna Strable|Retirement plans and insurance
+PG|Shailesh Jejurikar|Consumer goods: Tide, Pampers, Gillette
+PGR|Tricia Griffith|Car insurer with spokesperson Flo
+PH|Jenny Parmentier|Motion and control technologies
+PHM|Ryan Marshall|Homebuilder
+PKG|Mark Kowlzan|Corrugated packaging and containerboard
+PLD|Hamid Moghadam|World's largest logistics warehouse REIT
+PLTR|Alex Karp|Data analytics software for governments and enterprises
+PM|Jacek Olczak|Marlboro outside the US, and IQOS heated tobacco
+PNC|Bill Demchak|Pittsburgh-based bank
+PNR|John Stauch|Pool and water equipment
+PNW|Ted Geisler|Arizona electric utility
+PODD|Ashley McEvoy|Tubeless insulin pumps (Omnipod)
+PPG|Tim Knavish|Paints and coatings
+PPL|Vince Sorgi|Kentucky and Pennsylvania electric utility
+PRU|Andy Sullivan|Life insurer with the Rock of Gibraltar logo
+PSA|Tom Boyle|Largest self-storage REIT
+PSX|Mark Lashier|Oil refiner and midstream
+PTC|Neil Barua|Industrial CAD and product lifecycle software
+PWR|Duke Austin|Electric grid construction contractor
+PYPL|Alex Chriss|Online payments and Venmo
+QCOM|Cristiano Amon|Smartphone chips and wireless patents
+RCL|Jason Liberty|Cruise line with the world's biggest ships
+RDDT|Steve Huffman|Online forum of communities ("the front page of the internet")
+REG|Lisa Palmer|Grocery-anchored shopping center REIT
+REGN|Leonard Schleifer|Biotech behind Eylea and Dupixent
+RF|John Turner|Birmingham, Alabama regional bank
+RJF|Paul Shoukry|Financial advisors and investment banking
+RL|Patrice Louvet|Preppy fashion brand with a polo player logo
+RMD|Mick Farrell|Sleep apnea CPAP machines
+ROK|Blake Moret|Industrial automation
+ROL|Jerry Gahlhoff|Pest control (Orkin)
+ROP|Neil Hunn|Vertical-market software conglomerate
+ROST|Jim Conroy|Off-price clothing retailer
+RSG|Jon Vander Ark|Waste collection and recycling
+RTX|Chris Calio|Aerospace and defense: Pratt & Whitney, Raytheon missiles
+RVTY|Prahlad Singh|Life sciences and diagnostics (formerly PerkinElmer)
+SBAC|Brendan Cavanagh|Cell tower REIT
+SBUX|Brian Niccol|World's largest coffeehouse chain
+SCHW|Rick Wurster|Discount brokerage giant
+SHW|Heidi Petz|Paint and coatings retailer
+SJM|Mark Smucker|Jams, Jif peanut butter, Folgers coffee
+SKYD|David Ellison|Hollywood studio and TV networks, merged in 2025
+SLB|Olivier Le Peuch|World's largest oilfield services company
+SMCI|Charles Liang|AI and high-performance servers
+SNA|Nick Pinchuk|Professional mechanics' tools
+SNDK|David Goeckeler|Flash memory and SSDs, spun off in 2025
+SNPS|Sassine Ghazi|Chip design (EDA) software
+SO|Chris Womack|Southeastern US electric utility (Georgia Power)
+SOLV|Bryan Hanson|Healthcare products spun off from 3M
+SPG|David Simon|Largest shopping mall REIT
+SPGI|Martina Cheung|Credit ratings and stock market indices
+SRE|Jeff Martin|San Diego energy infrastructure (and Texas' Oncor)
+STE|Dan Carestio|Hospital sterilization products
+STLD|Mark Millett|Steel producer
+STT|Ron O'Hanley|Custody bank and SPDR ETF issuer
+STX|Dave Mosley|Hard disk drives
+STZ|Bill Newlands|Beer importer of Corona and Modelo
+SW|Tony Smurfit|Paper-based packaging, formed by a 2024 merger
+SWK|Chris Nelson|Power tools: DeWalt, Craftsman
+SWKS|Phil Brace|RF chips for smartphones
+SYF|Brian Doubles|Store-branded credit cards
+SYK|Kevin Lobo|Orthopedic implants and surgical equipment
+SYY|Kevin Hourican|Largest foodservice distributor
+T|John Stankey|Telecom carrier, once Ma Bell
+TDG|Mike Lisman|Aircraft components with pricing power
+TDY|Robert Mehrabian|Digital imaging and instrumentation
+TECH|Kim Kelderman|Life sciences reagents and proteins
+TEL|Terrence Curtin|Connectors and sensors
+TER|Greg Smith|Semiconductor test equipment and robots
+TFC|Bill Rogers|Charlotte bank formed by BB&T–SunTrust merger
+TGT|Michael Fiddelke|Discount retailer with a red bullseye logo
+TJX|Ernie Herrman|Off-price retailer: TJ Maxx, Marshalls, HomeGoods
+TKO|Mark Shapiro|Combat sports and wrestling entertainment (UFC, WWE)
+TMO|Marc Casper|Largest life sciences tools company
+TMUS|Srini Gopalan|Magenta-branded wireless carrier
+TPL|Ty Glover|Huge landowner in West Texas collecting oil royalties
+TPR|Joanne Crevoiserat|Luxury handbags: Coach, Kate Spade
+TRGP|Matt Meloy|Natural gas pipelines and processing
+TRMB|Rob Painter|GPS and construction technology
+TROW|Rob Sharps|Baltimore mutual fund manager
+TRV|Alan Schnitzer|P&C insurer with a red umbrella logo
+TSCO|Hal Lawton|Rural lifestyle and farm retailer
+TSLA|Elon Musk|Electric vehicles, batteries and robotaxis
+TSN|Donnie King|Chicken, beef and pork processor
+TT|Dave Regnery|HVAC systems and refrigerated transport
+TTWO|Strauss Zelnick|Video games: Grand Theft Auto, NBA 2K
+TWLO|Khozema Shipchandler|Cloud communications APIs (SMS, voice)
+TXN|Haviv Ilan|Analog chips and calculators
+TXT|Scott Donnelly|Bell helicopters and Cessna aircraft
+TYL|Lynn Moore|Software for local governments
+UAL|Scott Kirby|Chicago-based airline
+UBER|Dara Khosrowshahi|Ride-hailing and food delivery
+UDR|Tom Toomey|Apartment REIT
+UHS|Marc Miller|Hospitals and behavioral health
+ULTA|Kecia Steelman|Beauty retailer
+UNH|Stephen Hemsley|Largest US health insurer, owns Optum
+UNP|Jim Vena|Largest US railroad, in the western states
+UPS|Carol Tomé|Brown package delivery company
+URI|Matt Flannery|Largest equipment rental company
+USB|Gunjan Kedia|Minneapolis-based bank
+V|Ryan McInerney|World's largest card payment network
+VEEV|Peter Gassner|Cloud software for life sciences
+VICI|Edward Pitoniak|REIT that owns Caesars Palace and Vegas casinos
+VLO|Lane Riggs|Oil refiner
+VLTO|Jennifer Honeycutt|Water quality and product identification, spun off from Danaher
+VMC|Tom Hill|Largest US producer of construction aggregates
+VRSK|Lee Shavel|Insurance risk data and analytics
+VRSN|Jim Bidzos|Runs .com and .net domain registries
+VRT|Gio Albertazzi|Data-center power and cooling equipment
+VRTX|Reshma Kewalramani|Cystic fibrosis drugs
+VST|Jim Burke|Texas power generator with nuclear plants
+VTR|Debra Cafaro|Senior housing and healthcare REIT
+VTRS|Scott Smith|Generic drugmaker formed by Mylan–Upjohn merger
+VZ|Dan Schulman|Wireless carrier with the largest US network
+WAB|Rafael Santana|Locomotives and rail equipment
+WAT|Udit Batra|Liquid chromatography and mass spectrometry
+WDAY|Carl Eschenbach|HR and finance cloud software
+WDC|Irving Tan|Hard disk drives
+WEC|Scott Lauber|Wisconsin electric and gas utility
+WELL|Shankh Mitra|Senior housing REIT
+WFC|Charlie Scharf|Stagecoach bank hit by a fake accounts scandal
+WM|Jim Fish|Largest US waste and recycling company
+WMB|Chad Zamarin|Natural gas pipelines (Transco)
+WMT|John Furner|World's largest retailer
+WRB|Rob Berkley|Specialty commercial insurer
+WSM|Laura Alber|Home furnishings: Pottery Barn, West Elm
+WST|Eric Green|Injectable drug packaging and delivery
+WTW|Carl Hess|Insurance brokerage and advisory
+WY|Devin Stockfish|Timberland REIT
+WYNN|Craig Billings|Luxury casino resorts in Las Vegas and Macau
+XEL|Bob Frenzel|Midwest and Colorado electric utility, wind leader
+XOM|Darren Woods|Largest US oil major
+XYL|Matthew Pine|Water technology: pumps and meters
+XYZ|Jack Dorsey|Fintech behind Square, Cash App and Afterpay
+YUM|Chris Turner|KFC, Taco Bell and Pizza Hut
+ZBH|Ivan Tornos|Hip and knee implants
+ZBRA|Bill Burns|Barcode scanners and mobile computers
+ZTS|Kristin Peck|World's largest animal health company
+Q|Jon Kemp|Semiconductor materials, spun off from DuPont
+ODFL|Marty Freeman|Less-than-truckload trucking carrier known for on-time service

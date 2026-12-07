@@ -1,0 +1,33 @@
+name: Refresh price data
+on:
+  schedule:
+    - cron: "17 6 * * 1"   # every Monday 06:17 UTC
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pandas
+      - name: Download latest prices and company lists
+        working-directory: build
+        run: |
+          SRC=https://raw.githubusercontent.com/leofabien/sp500-data/main/data
+          curl -fsSL -o constituents.csv $SRC/constituents.csv
+          curl -fsSL -o prices_adjclose.csv.gz $SRC/prices_adjclose.csv.gz
+          curl -fsSL -o prices_removed_adjclose.csv.gz $SRC/prices_removed_adjclose.csv.gz
+          curl -fsSL -o hq.csv https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv
+          python build.py
+          mv bank.json ../bank.json
+          rm -f constituents.csv prices_adjclose.csv.gz prices_removed_adjclose.csv.gz hq.csv
+      - name: Commit if changed
+        run: |
+          git config user.name "paperhands-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add bank.json
+          git diff --cached --quiet || git commit -m "Refresh price data"
+          git push

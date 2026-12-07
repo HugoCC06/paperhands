@@ -2,124 +2,479 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Paperhands: one chart a day</title>
-<meta name="description" content="A new stock chart every day. You get three trades. Beat the market, then share your score.">
-<meta property="og:title" content="Paperhands: one chart a day">
-<meta property="og:description" content="A new stock chart every day. You get three trades. Can you beat the market?">
-<meta name="theme-color" content="#2A2B6B">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='28' fill='%23FFD23F'/><path d='M18 68 L40 44 L56 58 L82 28' fill='none' stroke='%231C1D4D' stroke-width='11' stroke-linecap='round' stroke-linejoin='round'/></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paperhands — Daily Stock Guess</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a confident daily puzzle, calm and quick, like the markets page of a pink-paper financial daily
+   IDEA: the salmon newspaper markets page with one mystery chart torn out of it
+   PICTURE: the hidden-company price chart, large, at the top
+   COLOUR and TYPE: salmon paper + deep ink, chart in green/red by direction, cobalt accent; Manrope throughout, tabular figures
+   LAYOUT: one centred column (max 720px): header, chart card, hint ladder, guess box, guesses, result */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbe9dc,#15110f);--card:light-dark(#fff6ef,#201a17);--ink:light-dark(#1b1411,#f6ebe3);--mute:light-dark(#7a6558,#a8968a);
+--line:light-dark(#ecd3c2,#3a2f29);--acc:light-dark(#2340e6,#7d93ff);--up:light-dark(#0b8a4c,#38d38a);--dn:light-dark(#cf2f3a,#ff6b74);
+--chip:light-dark(#f6dccb,#2c241f);--shadow:0 8px 30px light-dark(rgba(120,60,20,.10),rgba(0,0,0,.35))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+.wrap{max-width:720px;margin:0 auto;padding:16px max(4vw,14px) 48px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.card{background:var(--card);border-radius:22px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 15px;font-weight:600;font-size:14px;min-height:40px}
+.pill:hover{border-color:var(--mute)}
+.muted{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-<div class="app">
+<div class="wrap">
 
-  <header class="top">
-    <a class="brand" href="./" aria-label="Paperhands home">
-      <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="28" fill="#FFD23F"/><path d="M18 68 L40 44 L56 58 L82 28" fill="none" stroke="#1C1D4D" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>Paperhands</span>
-    </a>
-    <div class="top-right">
-      <span class="pill" id="streakPill" title="Days played in a row">🔥 <b id="streakNum">0</b></span>
-      <button class="round" id="helpBtn" aria-label="How to play">?</button>
-    </div>
-  </header>
-
-  <!-- HOME -->
-  <main class="screen" id="home">
-    <h1 class="hero">One chart a day.<br>Three trades.<br>Don't fold.</h1>
-    <div class="ticket">
-      <div class="ticket-row">
-        <span class="ticket-day" id="homeDay">Chart 1</span>
-        <span class="ticket-date" id="homeDate"></span>
-      </div>
-      <canvas id="teaser" height="110" aria-hidden="true"></canvas>
-      <p class="ticket-note" id="homeNote">Today's stock is hidden until you start. Everyone in the world gets the same one.</p>
-    </div>
-    <button class="big yellow" id="playBtn">Play today's chart</button>
-    <button class="big ghost" id="practiceHomeBtn">Practice on a random chart</button>
-    <p class="next" id="homeNext"></p>
-  </main>
-
-  <!-- GAME -->
-  <main class="screen hidden" id="game">
-    <div class="stock">
-      <div>
-        <div class="tick" id="gTicker">$MOON</div>
-        <div class="co" id="gName">Moonbase Logistics</div>
-      </div>
-      <div class="price-wrap">
-        <div class="price" id="gPrice">0.00</div>
-        <div class="mode" id="gMode">Daily</div>
-      </div>
-    </div>
-
-    <div class="chart-card">
-      <canvas id="chart"></canvas>
-      <div class="news" id="news" aria-live="polite"></div>
-    </div>
-
-    <div class="stats">
-      <div class="stat"><span>Your pot</span><b id="gValue">$10,000</b></div>
-      <div class="stat"><span>Buys left</span><b id="gBuys" class="dots"></b></div>
-      <div class="stat"><span>Time left</span><b id="gTime">0:36</b></div>
-    </div>
-
-    <button class="big trade buy" id="tradeBtn">Buy</button>
-    <p class="hint" id="gHint">Tap Buy to put your whole pot in. Tap Sell to cash out.</p>
-  </main>
-
-  <!-- RESULT -->
-  <main class="screen hidden" id="result">
-    <div class="res-head">
-      <div class="res-icon" id="rIcon">💎</div>
-      <div>
-        <div class="res-rank" id="rRank">Diamond hands</div>
-        <div class="res-sub" id="rSub">Chart 1</div>
-      </div>
-    </div>
-    <div class="res-big" id="rRet">+0.0%</div>
-    <div class="chart-card small"><canvas id="resChart"></canvas></div>
-    <div class="bars">
-      <div class="bar-row"><span>You</span><div class="bar"><i id="bYou"></i></div><b id="vYou"></b></div>
-      <div class="bar-row"><span>Buy and hold</span><div class="bar"><i id="bHold"></i></div><b id="vHold"></b></div>
-      <div class="bar-row"><span>Perfect trader</span><div class="bar"><i id="bBest"></i></div><b id="vBest"></b></div>
-    </div>
-    <p class="news-recap" id="rNews"></p>
-    <button class="big yellow" id="shareBtn">Share your score</button>
-    <button class="big ghost" id="practiceBtn">Practice on a random chart</button>
-    <p class="next" id="resNext"></p>
-    <div class="pro hidden" id="proCard">
-      <b>Paperhands Pro</b>
-      <p>Unlimited practice charts and your full stats, on this device, forever.</p>
-      <a class="big mint" id="proLink" target="_blank" rel="noopener">Get Pro</a>
-      <button class="link" id="codeBtn">I have a code</button>
-    </div>
-  </main>
-
-  <footer class="foot">
-    <button class="link" id="statsBtn">Your stats</button>
-    <span>Fictional stocks. Not financial advice.</span>
-  </footer>
-
-  <!-- Ad slot: paste an ad network snippet inside this div when you're ready. -->
-  <div id="ad-slot"></div>
-</div>
-
-<!-- SHEETS -->
-<div class="sheet-wrap hidden" id="sheetWrap">
-  <div class="sheet" role="dialog" aria-modal="true" id="sheet">
-    <button class="round close" id="sheetClose" aria-label="Close">×</button>
-    <div id="sheetBody"></div>
+<style>
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:38px;height:38px;border-radius:12px;background:var(--ink);display:grid;place-items:center}
+.brand h1{font-size:24px;line-height:1;margin:0;font-weight:800;letter-spacing:-.02em}
+.brand small{display:block;font-size:13px;color:var(--mute);font-weight:600;margin-top:3px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+</style>
+<header>
+  <div class="brand">
+    <div class="logo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M2 16 L8 10 L12 13 L20 4" fill="none" stroke="var(--bg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div><h1>Paperhands</h1><small id="sub">Guess the company from its chart</small></div>
   </div>
-</div>
-<div class="toast hidden" id="toast"></div>
+  <nav>
+    <button class="pill" data-open="help">How to play</button>
+    <button class="pill" data-open="stats">Stats</button>
+    <button class="pill" data-open="archive">Archive</button>
+    <button class="pill" id="practiceBtn">Practice</button>
+  </nav>
+</header>
 
-<script src="config.js"></script>
-<script src="engine.js"></script>
-<script src="game.js"></script>
+<style>
+.chartcard{padding:18px 18px 12px}
+.ctop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.tf{font-size:14px;font-weight:600;color:var(--mute)}
+.tf b{color:var(--ink);font-weight:700}
+.ret{font-size:clamp(30px,7vw,42px);font-weight:800;line-height:1.05;letter-spacing:-.02em}
+.badges{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.badge{background:var(--chip);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700}
+.fig{position:relative;height:clamp(230px,46vw,330px);margin-top:10px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;font-weight:700;padding:5px 9px;border-radius:9px;white-space:nowrap;transform:translateX(-50%);opacity:0;transition:opacity .12s}
+.cfoot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:6px}
+.linkbtn{background:none;border:0;padding:4px 0;color:var(--acc);font-weight:700;font-size:13px}
+</style>
+<section class="card chartcard" aria-label="Mystery chart">
+  <div class="ctop">
+    <div>
+      <div class="tf" id="tf">Loading today’s chart…</div>
+      <div class="ret" id="ret">&nbsp;</div>
+    </div>
+    <div class="badges" id="badges"></div>
+  </div>
+  <div class="fig" id="fig"><svg id="svg" role="img" aria-label="Price chart of the mystery company"></svg><div class="tip" id="tip"></div></div>
+  <div class="cfoot"><span>Weekly closes, adjusted for splits and dividends. Price level hidden.</span><button class="linkbtn" id="fullBtn" hidden>Show full history</button></div>
+</section>
+
+<style>
+.hints{margin-top:14px;padding:6px}
+.hint{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:center;padding:11px 12px}
+.hint+.hint{border-top:1px dashed var(--line)}
+.hn{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--chip);color:var(--mute)}
+.hint.on .hn{background:var(--ink);color:var(--bg)}
+.hl{font-size:13px;font-weight:700;color:var(--mute)}
+.hv{font-weight:700;font-size:16px;line-height:1.35}
+.hint:not(.on) .hv{color:var(--mute);font-weight:500;letter-spacing:.06em}
+.hint.new{animation:pop .5s ease}
+@keyframes pop{from{background:var(--chip)}to{background:transparent}}
+</style>
+<section class="card hints" id="hints" aria-label="Hints"></section>
+
+<style>
+.play{margin-top:14px;padding:16px}
+.row{display:flex;gap:8px}
+.box{position:relative;flex:1}
+#q{width:100%;font:inherit;font-size:16px;font-weight:600;padding:13px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:50px}
+#q::placeholder{color:var(--mute);font-weight:500}
+.go{border:0;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:800;padding:0 20px;min-height:50px}
+.go:disabled{opacity:.4;cursor:default}
+.sug{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:5;list-style:none;margin:0;padding:6px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:0 14px 40px rgba(0,0,0,.18);max-height:330px;overflow:auto}
+.sug li{padding:10px 12px;border-radius:11px;display:flex;justify-content:space-between;gap:10px;cursor:pointer}
+.sug li[aria-selected=true],.sug li:hover{background:var(--chip)}
+.sug .tk{color:var(--mute);font-weight:700;font-size:13px;white-space:nowrap}
+.under{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:14px;color:var(--mute);gap:10px;flex-wrap:wrap}
+.skip{background:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px;min-height:38px}
+.dots{display:flex;gap:6px}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.dot.dx{background:var(--dn)}.dot.ds{background:var(--mute)}.dot.dw{background:var(--up)}
+.glist{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.glist li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:13px;background:var(--bg);font-weight:600;flex-wrap:wrap}
+.glist li.win{background:color-mix(in srgb,var(--up) 18%,var(--bg))}
+.tag{font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--chip);color:var(--mute);white-space:nowrap}
+.tag.near{background:color-mix(in srgb,#e0a100 25%,var(--bg));color:var(--ink)}
+.tag.ok{background:var(--up);color:#fff}
+</style>
+<section class="card play" id="play" aria-label="Make a guess">
+  <div class="row">
+    <div class="box">
+      <input id="q" type="text" autocomplete="off" spellcheck="false" placeholder="Type a company or ticker…" aria-label="Company guess" aria-autocomplete="list" aria-controls="sug" disabled>
+      <ul class="sug" id="sug" role="listbox" hidden></ul>
+    </div>
+    <button class="go" id="go" disabled>Guess</button>
+  </div>
+  <div class="under"><div class="dots" id="dots"></div><span id="left">6 guesses</span><button class="skip" id="skip" disabled>Skip &amp; reveal hint</button></div>
+  <ul class="glist" id="glist"></ul>
+</section>
+
+<style>
+.result{margin-top:14px;padding:22px;text-align:center}
+.result h2{margin:2px 0 4px;font-size:clamp(26px,6vw,36px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+.result .verdict{font-weight:800;font-size:14px}
+.result .verdict.w{color:var(--up)}.result .verdict.l{color:var(--dn)}
+.result p{margin:6px auto;max-width:52ch;color:var(--mute)}
+.ra{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.ra .go{padding:0 22px}
+.next{margin-top:14px;font-size:14px;color:var(--mute)}
+.next b{color:var(--ink);font-size:18px}
+</style>
+<section class="card result" id="result" hidden aria-live="polite"></section>
+
+<p class="muted" style="font-size:13px;text-align:center;margin-top:22px" id="foot">A new company every day at midnight, local time.</p>
+</div>
+
+<style>
+dialog{border:0;border-radius:24px;padding:0;background:var(--card);color:var(--ink);width:min(520px,calc(100vw - 24px));max-height:calc(100vh - 40px);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(20,10,5,.45)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 20px 0}
+.dh h3{margin:0;font-size:22px}
+.x{border:0;background:var(--chip);border-radius:12px;width:40px;height:40px;font-size:18px;font-weight:800}
+.db{padding:12px 20px 22px}
+.db ol{padding-left:20px;margin:8px 0}.db li{margin:4px 0}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center;margin:6px 0 16px}
+.nums b{display:block;font-size:28px;font-weight:800;line-height:1.1}
+.nums span{font-size:12px;color:var(--mute);font-weight:600}
+.dist{display:grid;gap:5px}
+.bar{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:center;font-weight:700;font-size:14px}
+.bar i{display:block;background:var(--chip);border-radius:7px;padding:3px 8px;text-align:right;font-style:normal;min-width:28px}
+.bar i.hi{background:var(--up);color:#fff}
+.arch{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:55vh;overflow:auto}
+.arch button{width:100%;display:flex;justify-content:space-between;gap:10px;border:1px solid var(--line);background:var(--bg);border-radius:13px;padding:11px 14px;font-weight:700;text-align:left}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
+</style>
+<dialog id="help"><div class="dh"><h3>How to play</h3><button class="x" data-close aria-label="Close">✕</button></div><div class="db">
+<p>Every day there’s one mystery company. You see its share price chart and the time frame — no name, no price level.</p>
+<ol>
+<li>Type a company name or ticker and pick it from the list.</li>
+<li>Each wrong guess (or skip) reveals the next hint: <b>sector</b>, then <b>CEO</b>, then <b>headquarters &amp; founding year</b>, then <b>what they do</b>, then the <b>ticker</b>.</li>
+<li>You have 6 guesses. Use all 5 hints and miss once more and you lose.</li>
+</ol>
+<p>Wrong guesses are tagged <span class="tag near">Same sector</span> or <span class="tag near">Same industry</span> when they’re close.</p>
+<p class="muted" style="font-size:14px">The bank covers today’s S&amp;P 500 plus companies that have left it — over 580 in all. Charts use weekly closes adjusted for splits and dividends. CEOs are as of 2026 (for ex-members, the most recent we know of).</p>
+</div></dialog>
+<dialog id="stats"><div class="dh"><h3>Statistics</h3><button class="x" data-close aria-label="Close">✕</button></div><div class="db" id="statsBody"></div></dialog>
+<dialog id="archive"><div class="dh"><h3>Archive</h3><button class="x" data-close aria-label="Close">✕</button></div><div class="db"><ul class="arch" id="archList"></ul></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const EPOCH = [2026, 12, 7];               // Paperhands #1
+const MAXG = 6;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+// ---------- seeded randomness ----------
+function hash(s){ let h = 1779033703 ^ s.length; for(let i=0;i<s.length;i++){ h = Math.imul(h ^ s.charCodeAt(i), 3432918353); h = h << 13 | h >>> 19; } return () => { h = Math.imul(h ^ h >>> 16, 2246822507); h = Math.imul(h ^ h >>> 13, 3266489909); return (h ^= h >>> 16) >>> 0; }; }
+function rng(seed){ let a = hash(String(seed))(); return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function shuffle(arr, r){ const a = arr.slice(); for(let i=a.length-1;i>0;i--){ const j = Math.floor(r()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
+
+// ---------- dates ----------
+function localDay(d){ return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5; }
+const epochDay = Date.UTC(EPOCH[0], EPOCH[1]-1, EPOCH[2]) / 864e5;
+const todayNum = () => Math.max(1, localDay(new Date()) - epochDay + 1);
+
+let BANK, W0, ORDER = {};
+const state = { mode: 'daily', n: 1, co: null, win: null, guesses: [], done: false, won: false, full: false };
+
+function decode(c){
+  if(c.v) return c.v;
+  let acc = 0; c.v = c.p.map(d => Math.exp((acc += d) / 1000)); return c.v;
+}
+const weekDate = i => new Date(W0 + i * 7 * 864e5);
+const fmtD = d => MON[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
+const fmtDay = d => d.getUTCDate() + ' ' + MON[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
+const pct = x => (x >= 0 ? '+' : '−') + (Math.abs(x) >= 1000 ? Math.round(Math.abs(x)).toLocaleString() : Math.abs(x).toFixed(Math.abs(x) < 10 ? 1 : 0)) + '%';
+
+// schedule: each cycle through the bank is a fresh shuffle; household names are spread evenly through it
+function cycleOrder(k){
+  if(ORDER[k]) return ORDER[k];
+  const r = rng('paperhands-cycle-' + k);
+  const easy = shuffle(BANK.filter(c => c.e), r), hard = shuffle(BANK.filter(c => !c.e), r);
+  const out = []; let ie = 0, ih = 0; const N = easy.length + hard.length;
+  for(let i=0;i<N;i++){
+    const wantEasy = ie < easy.length && (ih >= hard.length || (ie + 1) / easy.length <= (i + 1) / N + 1e-9 || i === 0);
+    out.push(wantEasy ? easy[ie++] : hard[ih++]);
+  }
+  return ORDER[k] = out;
+}
+function pickWindow(c, seed){
+  const v = decode(c), n = v.length, r = rng(seed);
+  const opts = [[52,'1 year',2],[104,'2 years',2],[156,'3 years',3],[260,'5 years',3],[520,'10 years',2],[0,'all',1]];
+  const ok = opts.filter(o => o[0] === 0 || n > o[0] + 4);
+  let tot = ok.reduce((s,o) => s + o[2], 0), x = r() * tot, ch = ok[ok.length-1];
+  for(const o of ok){ if((x -= o[2]) < 0){ ch = o; break; } }
+  if(ch[0] === 0) return { a: 0, b: n - 1, label: 'Max (' + Math.round(n / 52) + ' yrs)' };
+  const L = ch[0]; const b = r() < 0.45 ? n - 1 : L + Math.floor(r() * (n - L));
+  return { a: b - L, b, label: ch[1] };
+}
+function puzzleFor(n){
+  const k = Math.floor((n - 1) / BANK.length), ord = cycleOrder(k);
+  const co = ord[(n - 1) % BANK.length];
+  return { co, win: pickWindow(co, 'win-' + n + '-' + co.t) };
+}
+
+// ---------- chart ----------
+const svg = $('svg'), tip = $('tip');
+function drawChart(){
+  if(!state.co) return;
+  const v = decode(state.co), win = state.win;
+  const a = state.full ? 0 : win.a, b = state.full ? v.length - 1 : win.b;
+  const base = v[a], ys = []; for(let i=a;i<=b;i++) ys.push((v[i] / base - 1) * 100);
+  const W = svg.clientWidth, H = svg.clientHeight; if(!W || !H) return;
+  const padL = W < 520 ? 40 : 52, padR = 8, padT = 14, padB = 26;
+  let lo = Math.min(0, ...ys), hi = Math.max(0, ...ys); const span = (hi - lo) || 1; lo -= span * .06; hi += span * .08;
+  const X = i => padL + (i / (ys.length - 1)) * (W - padL - padR);
+  const Y = y => padT + (1 - (y - lo) / (hi - lo)) * (H - padT - padB);
+  const raw = (hi - lo) / (W < 520 ? 4 : 5), mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  const step = [1,2,2.5,5,10].map(m => m * mag).find(s => s >= raw);
+  let g = '';
+  for(let t = Math.ceil(lo / step) * step; t <= hi; t += step){
+    const y = Y(t);
+    g += `<line x1="${padL}" x2="${W-padR}" y1="${y}" y2="${y}" stroke="var(--line)" ${Math.abs(t) < step/1e3 ? 'stroke-width="1.6"' : 'stroke-dasharray="3 5"'}/>`;
+    g += `<text x="${padL-8}" y="${y+4}" text-anchor="end" font-size="12" font-weight="600" fill="var(--mute)">${Math.abs(t) < step/1e3 ? '0%' : (t > 0 ? '+' : '−') + Math.abs(+t.toFixed(4)).toLocaleString() + '%'}</text>`;
+  }
+  // x ticks: years or months
+  const weeks = ys.length, yearsMode = weeks > 80, every = yearsMode ? Math.max(1, Math.ceil(weeks / 52 / (W < 520 ? 4 : 7))) : (W < 520 ? 3 : 2);
+  let lastKey = null, cnt = 0;
+  for(let i=0;i<weeks;i++){
+    const d = weekDate(state.co.o + a + i), key = yearsMode ? d.getUTCFullYear() : d.getUTCFullYear() * 12 + d.getUTCMonth();
+    if(lastKey !== null && key !== lastKey){
+      if(cnt++ % every === 0){
+        const x = X(i), lab = yearsMode ? d.getUTCFullYear() : MON[d.getUTCMonth()] + (d.getUTCMonth() === 0 ? ' ’' + String(d.getUTCFullYear()).slice(2) : '');
+        if(x > padL + 14 && x < W - 18) g += `<line x1="${x}" x2="${x}" y1="${H-padB}" y2="${H-padB+4}" stroke="var(--mute)"/><text x="${x}" y="${H-6}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--mute)">${lab}</text>`;
+      }
+    }
+    lastKey = key;
+  }
+  const end = ys[ys.length-1], col = end >= 0 ? 'var(--up)' : 'var(--dn)';
+  let path = ''; ys.forEach((y,i) => path += (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(y).toFixed(1));
+  const area = path + `L${X(ys.length-1)} ${Y(lo)}L${X(0)} ${Y(lo)}Z`;
+  let band = '';
+  if(state.full){ const x1 = X(win.a), x2 = X(win.b); band = `<rect x="${x1}" y="${padT}" width="${Math.max(2,x2-x1)}" height="${H-padT-padB}" fill="var(--acc)" opacity=".09" rx="6"/>`; }
+  svg.innerHTML = `<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".28"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
+    ${band}${g}<path d="${area}" fill="url(#ga)"/><path d="${path}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="${X(ys.length-1)}" cy="${Y(end)}" r="4.5" fill="${col}" stroke="var(--card)" stroke-width="2"/>
+    <g id="hov" opacity="0"><line id="hl" y1="${padT}" y2="${H-padB}" stroke="var(--ink)" stroke-dasharray="2 4"/><circle id="hc" r="5" fill="${col}" stroke="var(--card)" stroke-width="2"/></g>
+    <rect id="hit" x="${padL}" y="0" width="${W-padL-padR}" height="${H}" fill="transparent"/>`;
+  const hit = svg.querySelector('#hit'), hov = svg.querySelector('#hov');
+  const move = e => {
+    const rect = svg.getBoundingClientRect(), px = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+    const i = Math.max(0, Math.min(ys.length - 1, Math.round((px - padL) / (W - padL - padR) * (ys.length - 1))));
+    const x = X(i), y = Y(ys[i]);
+    hov.setAttribute('opacity', 1); svg.querySelector('#hl').setAttribute('x1', x); svg.querySelector('#hl').setAttribute('x2', x);
+    svg.querySelector('#hc').setAttribute('cx', x); svg.querySelector('#hc').setAttribute('cy', y);
+    tip.textContent = fmtDay(weekDate(state.co.o + a + i)) + ' · ' + pct(ys[i]);
+    tip.style.left = Math.max(70, Math.min(W - 70, x)) + 'px'; tip.style.opacity = 1;
+  };
+  const leave = () => { hov.setAttribute('opacity', 0); tip.style.opacity = 0; };
+  hit.addEventListener('mousemove', move); hit.addEventListener('touchmove', move, { passive: true }); hit.addEventListener('touchstart', move, { passive: true });
+  hit.addEventListener('mouseleave', leave); hit.addEventListener('touchend', leave);
+}
+const chartObs = new ResizeObserver(() => drawChart()); chartObs.observe($('fig'));
+
+// ---------- hints ----------
+const HINTS = [
+  ['Sector', c => c.s + ' · ' + c.i],
+  ['CEO', c => c.c],
+  ['Headquarters & founded', c => (c.h || '—') + (c.f ? ' · founded ' + c.f : '')],
+  ['What they do', c => c.d],
+  ['Ticker', c => c.t.replace('-', '.')]
+];
+let shownHints = 0;
+function renderHints(){
+  const c = state.co, k = state.done ? 5 : Math.min(5, state.guesses.length);
+  $('hints').innerHTML = HINTS.map((h,i) => `<div class="hint ${i < k ? 'on' : ''} ${i < k && i >= shownHints ? 'new' : ''}"><div class="hn">${i+1}</div><div><div class="hl">${h[0]}</div><div class="hv">${i < k ? esc(h[1](c)) : 'Unlocks after ' + (i+1) + ' wrong guess' + (i ? 'es' : '')}</div></div></div>`).join('');
+  shownHints = k;
+}
+
+// ---------- guesses ----------
+const byT = {};
+function render(){
+  const c = state.co, v = decode(c), w = state.win, r = (v[w.b] / v[w.a] - 1) * 100;
+  const d1 = weekDate(c.o + w.a), d2 = weekDate(c.o + w.b);
+  $('tf').innerHTML = `<b>${fmtD(d1)} – ${fmtD(d2)}</b> · ${esc(w.label)}`;
+  $('ret').textContent = pct(r); $('ret').style.color = r >= 0 ? 'var(--up)' : 'var(--dn)';
+  $('badges').innerHTML = `<span class="badge">${state.mode === 'daily' ? '#' + state.n : 'Practice'}</span><span class="badge">${c.e ? 'Household name' : 'Deep cut'}</span>`;
+  $('sub').textContent = state.mode === 'daily' ? (state.n === todayNum() ? 'Today’s puzzle' : 'Archive puzzle #' + state.n) : 'Practice round — doesn’t count';
+  renderHints();
+  const used = state.guesses.length;
+  $('dots').innerHTML = Array.from({length: MAXG}, (_,i) => { const g = state.guesses[i]; return `<span class="dot ${g === undefined ? '' : g === null ? 'ds' : g === c.t ? 'dw' : 'dx'}"></span>`; }).join('');
+  $('left').textContent = state.done ? '' : (MAXG - used) + (MAXG - used === 1 ? ' guess left' : ' guesses left');
+  $('glist').innerHTML = state.guesses.map(t => {
+    if(t === null) return `<li><span class="muted">Skipped</span><span class="tag">Hint revealed</span></li>`;
+    const g = byT[t]; if(!g) return '';
+    let tag = '<span class="tag">Wrong</span>';
+    if(t === c.t) tag = '<span class="tag ok">Correct</span>';
+    else if(g.i === c.i) tag = '<span class="tag near">Same industry</span>';
+    else if(g.s === c.s) tag = '<span class="tag near">Same sector</span>';
+    return `<li class="${t === c.t ? 'win' : ''}"><span>${esc(g.n)} <span class="muted" style="font-size:13px">${esc(g.t)}</span></span>${tag}</li>`;
+  }).join('');
+  const off = state.done;
+  $('q').disabled = off; $('skip').disabled = off || used >= MAXG - 1; $('go').disabled = off;
+  $('play').querySelector('.row').hidden = off; $('skip').hidden = off;
+  $('fullBtn').hidden = !off;
+  $('fullBtn').textContent = state.full ? 'Show puzzle window' : 'Show full history';
+  renderResult(); drawChart();
+}
+function save(){
+  if(state.mode !== 'daily') return;
+  const all = store.get('ph-games', {});
+  all[state.n] = { g: state.guesses, d: state.done, w: state.won, t: state.co.t };
+  store.set('ph-games', all);
+}
+function submit(t){
+  if(state.done) return;
+  if(t !== null && state.guesses.includes(t)){ toast('Already guessed'); return; }
+  state.guesses.push(t);
+  if(t === state.co.t){ state.done = true; state.won = true; }
+  else if(state.guesses.length >= MAXG){ state.done = true; }
+  save(); $('q').value = ''; closeSug(); render();
+  if(state.done) $('result').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+// autocomplete
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+let items = [], sel = 0;
+function search(qs){
+  const q = norm(qs), qt = qs.trim().toUpperCase().replace('.', '-'); if(!q) return [];
+  const out = [];
+  for(const c of BANK){
+    if(state.guesses.includes(c.t)) continue;
+    const nm = c._n || (c._n = norm(c.n + ' ' + (c.a || []).join(' ')));
+    let s = -1;
+    if(c.t === qt) s = 0; else if(nm.startsWith(q)) s = 1; else if(c.t.startsWith(qt)) s = 2; else if((' ' + nm).includes(' ' + q)) s = 3; else if(nm.includes(q)) s = 4;
+    if(s >= 0) out.push([s, c]);
+  }
+  return out.sort((x,y) => x[0] - y[0] || x[1].n.localeCompare(y[1].n)).slice(0, 8).map(x => x[1]);
+}
+function openSug(){
+  items = search($('q').value); sel = 0; const ul = $('sug');
+  if(!items.length){ ul.hidden = true; return; }
+  ul.innerHTML = items.map((c,i) => `<li role="option" id="o${i}" data-i="${i}" aria-selected="${i === sel}"><span>${esc(c.n)}</span><span class="tk">${esc(c.t.replace('-', '.'))}</span></li>`).join('');
+  ul.hidden = false;
+}
+function closeSug(){ $('sug').hidden = true; items = []; }
+function mark(){ [...$('sug').children].forEach((li,i) => li.setAttribute('aria-selected', i === sel)); const el = $('o' + sel); if(el) el.scrollIntoView({ block: 'nearest' }); }
+$('q').addEventListener('input', openSug);
+$('q').addEventListener('keydown', e => {
+  if(e.key === 'ArrowDown' && items.length){ sel = (sel + 1) % items.length; mark(); e.preventDefault(); }
+  else if(e.key === 'ArrowUp' && items.length){ sel = (sel - 1 + items.length) % items.length; mark(); e.preventDefault(); }
+  else if(e.key === 'Enter'){ e.preventDefault(); if(items[sel]) submit(items[sel].t); else toast('Pick a company from the list'); }
+  else if(e.key === 'Escape') closeSug();
+});
+$('sug').addEventListener('mousedown', e => { const li = e.target.closest('li'); if(li){ e.preventDefault(); submit(items[+li.dataset.i].t); } });
+$('q').addEventListener('blur', () => setTimeout(closeSug, 120));
+$('go').addEventListener('click', () => { if(!items.length) openSug(); if(items[sel]) submit(items[sel].t); else toast('Pick a company from the list'); });
+$('skip').addEventListener('click', () => submit(null));
+$('fullBtn').addEventListener('click', () => { state.full = !state.full; render(); });
+
+// ---------- result ----------
+function shareText(){
+  const sq = state.guesses.map(t => t === state.co.t ? '🟩' : t === null ? '⬛' : '🟥');
+  while(sq.length < MAXG) sq.push('⬜');
+  return `Paperhands ${state.mode === 'daily' ? '#' + state.n : 'Practice'} ${state.won ? state.guesses.length : 'X'}/${MAXG}\n${sq.join('')}\n${location.href.split('#')[0]}`;
+}
+function renderResult(){
+  const el = $('result'); if(!state.done){ el.hidden = true; return; }
+  const c = state.co, v = decode(c), all = (v[v.length-1] / v[0] - 1) * 100, since = fmtD(weekDate(c.o));
+  el.hidden = false;
+  el.innerHTML = `<div class="verdict ${state.won ? 'w' : 'l'}">${state.won ? 'Solved in ' + state.guesses.length + '/' + MAXG : 'Out of guesses — it was'}</div>
+    <h2>${esc(c.n)}</h2><div class="muted" style="font-weight:700">${esc(c.t.replace('-', '.'))} · ${esc(c.i)}</div>
+    <p>${esc(c.d)}. Since ${since} the stock has returned ${pct(all)} with dividends reinvested.</p>
+    <div class="ra"><button class="go" id="share">Copy result</button>${state.mode === 'practice' ? '<button class="pill" id="again">Another practice round</button>' : '<button class="pill" id="pr2">Play a practice round</button>'}</div>
+    ${state.mode === 'daily' ? '<div class="next">Next company in <b id="cd"></b></div>' : ''}`;
+  $('share').addEventListener('click', async () => { try{ await navigator.clipboard.writeText(shareText()); toast('Copied to clipboard'); }catch(e){ toast('Couldn’t copy — select and copy manually'); } });
+  const p = $('again') || $('pr2'); p.addEventListener('click', startPractice);
+  tick();
+}
+function tick(){
+  const el = $('cd'); if(!el) return;
+  const now = new Date(), mid = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1), s = Math.max(0, Math.floor((mid - now) / 1000));
+  el.textContent = [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map(x => String(x).padStart(2, '0')).join(':');
+}
+const timer = setInterval(() => { tick(); if(state.mode === 'daily' && state.n < todayNum() && state.n === lastToday){ lastToday = todayNum(); loadDaily(lastToday); } }, 1000);
+let lastToday = 0;
+
+// ---------- modes ----------
+function loadDaily(n){
+  const p = puzzleFor(n), saved = store.get('ph-games', {})[n];
+  Object.assign(state, { mode: 'daily', n, co: p.co, win: p.win, guesses: saved && saved.t === p.co.t ? saved.g : [], done: !!(saved && saved.d && saved.t === p.co.t), won: !!(saved && saved.w), full: false });
+  shownHints = Math.min(5, state.guesses.length); render();
+}
+function startPractice(){
+  const seed = 'practice-' + Math.random(), r = rng(seed), co = BANK[Math.floor(r() * BANK.length)];
+  Object.assign(state, { mode: 'practice', n: 0, co, win: pickWindow(co, seed), guesses: [], done: false, won: false, full: false });
+  shownHints = 0; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); $('q').focus();
+}
+$('practiceBtn').addEventListener('click', startPractice);
+
+// ---------- dialogs ----------
+function statsHTML(){
+  const all = store.get('ph-games', {}), T = todayNum(), fin = Object.entries(all).filter(([,g]) => g.d);
+  const wins = fin.filter(([,g]) => g.w), dist = [0,0,0,0,0,0]; wins.forEach(([,g]) => dist[g.g.length - 1]++);
+  let cur = 0, best = 0, run = 0;
+  for(let n=1;n<=T;n++){ const g = all[n]; if(g && g.d && g.w){ run++; best = Math.max(best, run); } else if(n < T || (g && g.d)) run = 0; }
+  cur = run; const mx = Math.max(1, ...dist), last = state.mode === 'daily' && state.won ? state.guesses.length - 1 : -1;
+  return `<div class="nums"><div><b>${fin.length}</b><span>Played</span></div><div><b>${fin.length ? Math.round(wins.length / fin.length * 100) : 0}</b><span>Win %</span></div><div><b>${cur}</b><span>Streak</span></div><div><b>${best}</b><span>Best streak</span></div></div>
+    <div style="font-weight:800;margin-bottom:6px">Guess distribution</div><div class="dist">${dist.map((d,i) => `<div class="bar"><span>${i+1}</span><i class="${i === last ? 'hi' : ''}" style="width:${Math.max(8, d / mx * 100)}%">${d}</i></div>`).join('')}</div>`;
+}
+function archHTML(){
+  const all = store.get('ph-games', {}), T = todayNum(); let h = '';
+  for(let n=T;n>=1;n--){ const g = all[n], s = g && g.d ? (g.w ? 'Solved ' + g.g.length + '/6' : 'Missed') : g && g.g.length ? 'In progress' : 'Not played';
+    const d = new Date((epochDay + n - 1) * 864e5); h += `<li><button data-n="${n}"><span>#${n} · ${d.getUTCDate()} ${MON[d.getUTCMonth()]} ${d.getUTCFullYear()}</span><span class="muted">${s}</span></button></li>`; }
+  return h;
+}
+document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => {
+  const id = b.dataset.open;
+  if(id === 'stats') $('statsBody').innerHTML = statsHTML();
+  if(id === 'archive') $('archList').innerHTML = archHTML();
+  $(id).showModal();
+}));
+document.querySelectorAll('dialog').forEach(d => { d.addEventListener('click', e => { if(e.target === d || e.target.closest('[data-close]')) d.close(); }); });
+$('archList').addEventListener('click', e => { const b = e.target.closest('button'); if(b){ $('archive').close(); loadDaily(+b.dataset.n); window.scrollTo({ top: 0, behavior: 'smooth' }); } });
+let tt; function toast(m){ const t = $('toast'); t.textContent = m; t.style.opacity = 1; clearTimeout(tt); tt = setTimeout(() => t.style.opacity = 0, 1800); }
+
+// ---------- boot ----------
+(async () => {
+  try{
+    const res = await fetch('bank.json');
+    const reader = res.body.getReader(); const chunks = []; let got = 0;
+    for(;;){ const { done, value } = await reader.read(); if(done) break; chunks.push(value); got += value.length; $('tf').textContent = 'Loading company bank… ' + (got / 1048576).toFixed(1) + ' MB'; }
+    const data = JSON.parse(new TextDecoder().decode(await new Blob(chunks).arrayBuffer()));
+    BANK = data.companies; W0 = Date.parse(data.week0 + 'T00:00:00Z'); BANK.forEach(c => byT[c.t] = c);
+    $('foot').textContent = `A new company every day at midnight, local time · ${BANK.length} companies in the bank · prices to ${fmtDay(new Date(Date.parse(data.asof + 'T00:00:00Z')))}`;
+    lastToday = todayNum(); loadDaily(lastToday);
+    if(!store.get('ph-seen', false)){ store.set('ph-seen', true); $('help').showModal(); }
+  }catch(err){ $('tf').textContent = 'Couldn’t load the company bank. Refresh to try again.'; console.error(err); }
+})();
+}
+</script>
 </body>
 </html>
