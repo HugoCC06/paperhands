@@ -19,7 +19,8 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
-.wrap{max-width:720px;margin:0 auto;padding:16px max(4vw,14px) 48px}
+.wrap{max-width:1120px;margin:0 auto;padding:16px max(4vw,14px) 190px}
+body.over .wrap{padding-bottom:48px}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .card{background:var(--card);border-radius:22px;box-shadow:var(--shadow);border:1px solid var(--line)}
@@ -39,6 +40,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;fl
 .brand h1{font-size:24px;line-height:1;margin:0;font-weight:800;letter-spacing:-.02em}
 .brand small{display:block;font-size:13px;color:var(--mute);font-weight:600;margin-top:3px}
 nav{display:flex;gap:6px;flex-wrap:wrap}
+@media(max-width:600px){header{flex-wrap:nowrap;margin-bottom:10px}.brand small{display:none}.brand{gap:8px}.brand h1{font-size:18px}.logo{width:30px;height:30px;border-radius:9px}nav{flex-wrap:nowrap;gap:4px}nav .pill{padding:6px 9px;font-size:12px;min-height:34px}nav .hide-s{display:none}}
 </style>
 <header>
   <div class="brand">
@@ -46,7 +48,7 @@ nav{display:flex;gap:6px;flex-wrap:wrap}
     <div><h1>Paperhands</h1><small id="sub">Guess the company from its chart</small></div>
   </div>
   <nav>
-    <button class="pill" data-open="help">How to play</button>
+    <button class="pill" data-open="help" aria-label="How to play"><span class="hide-s">How to play</span><span aria-hidden="true" style="display:none" class="show-s">?</span></button>
     <button class="pill" data-open="stats">Stats</button>
     <button class="pill" data-open="archive">Archive</button>
     <button class="pill" id="practiceBtn">Practice</button>
@@ -67,6 +69,8 @@ nav{display:flex;gap:6px;flex-wrap:wrap}
 .cfoot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:6px}
 .linkbtn{background:none;border:0;padding:4px 0;color:var(--acc);font-weight:700;font-size:13px}
 </style>
+<main class="main">
+<div class="colL">
 <section class="card chartcard" aria-label="Mystery chart">
   <div class="ctop">
     <div>
@@ -78,59 +82,34 @@ nav{display:flex;gap:6px;flex-wrap:wrap}
   <div class="fig" id="fig"><svg id="svg" role="img" aria-label="Price chart of the mystery company"></svg><div class="tip" id="tip"></div></div>
   <div class="cfoot"><span>Weekly closes, adjusted for splits and dividends. Price level hidden.</span><button class="linkbtn" id="fullBtn" hidden>Show full history</button></div>
 </section>
-
+</div>
 <style>
-.hints{margin-top:14px;padding:6px}
-.hint{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:center;padding:11px 12px}
+.main{display:grid;gap:14px;margin-top:2px}
+@media(min-width:940px){.main{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start}.colR{position:sticky;top:12px}}
+.colR{display:grid;gap:14px}
+.hints{padding:4px}
+.hint{display:grid;grid-template-columns:28px minmax(0,1fr);gap:11px;align-items:center;padding:9px 12px}
 .hint+.hint{border-top:1px dashed var(--line)}
-.hn{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--chip);color:var(--mute)}
+.hn{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:13px;background:var(--chip);color:var(--mute)}
 .hint.on .hn{background:var(--ink);color:var(--bg)}
-.hl{font-size:13px;font-weight:700;color:var(--mute)}
-.hv{font-weight:700;font-size:16px;line-height:1.35}
-.hint:not(.on) .hv{color:var(--mute);font-weight:500;letter-spacing:.06em}
-.hint.new{animation:pop .5s ease}
-@keyframes pop{from{background:var(--chip)}to{background:transparent}}
-</style>
-<section class="card hints" id="hints" aria-label="Hints"></section>
-
-<style>
-.play{margin-top:14px;padding:16px}
-.row{display:flex;gap:8px}
-.box{position:relative;flex:1}
-#q{width:100%;font:inherit;font-size:16px;font-weight:600;padding:13px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:50px}
-#q::placeholder{color:var(--mute);font-weight:500}
-.go{border:0;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:800;padding:0 20px;min-height:50px}
-.go:disabled{opacity:.4;cursor:default}
-.sug{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:5;list-style:none;margin:0;padding:6px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:0 14px 40px rgba(0,0,0,.18);max-height:330px;overflow:auto}
-.sug li{padding:10px 12px;border-radius:11px;display:flex;justify-content:space-between;gap:10px;cursor:pointer}
-.sug li[aria-selected=true],.sug li:hover{background:var(--chip)}
-.sug .tk{color:var(--mute);font-weight:700;font-size:13px;white-space:nowrap}
-.under{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:14px;color:var(--mute);gap:10px;flex-wrap:wrap}
-.skip{background:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px;min-height:38px}
-.dots{display:flex;gap:6px}
-.dot{width:12px;height:12px;border-radius:50%;background:var(--line)}
-.dot.dx{background:var(--dn)}.dot.ds{background:var(--mute)}.dot.dw{background:var(--up)}
-.glist{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
-.glist li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:13px;background:var(--bg);font-weight:600;flex-wrap:wrap}
+.hl{font-size:12px;font-weight:700;color:var(--mute);line-height:1.3}
+.hv{font-weight:700;font-size:15px;line-height:1.35}
+.hint:not(.on) .hv{color:var(--mute);font-weight:500;font-size:14px}
+.hint{scroll-margin:12px 0 170px}
+.hint.new{animation:pop .9s ease}
+@keyframes pop{from{background:color-mix(in srgb,var(--acc) 16%,transparent)}to{background:transparent}}
+.gcard{padding:12px}
+.gcard h3{margin:2px 4px 8px;font-size:13px;color:var(--mute);font-weight:700}
+.glist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.glist li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;background:var(--bg);font-weight:600;flex-wrap:wrap}
 .glist li.win{background:color-mix(in srgb,var(--up) 18%,var(--bg))}
 .tag{font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--chip);color:var(--mute);white-space:nowrap}
 .tag.near{background:color-mix(in srgb,#e0a100 25%,var(--bg));color:var(--ink)}
 .tag.ok{background:var(--up);color:#fff}
+@media(max-width:600px){.fig{height:clamp(190px,52vw,250px)!important}.chartcard{padding:14px 14px 10px!important}}
 </style>
-<section class="card play" id="play" aria-label="Make a guess">
-  <div class="row">
-    <div class="box">
-      <input id="q" type="text" autocomplete="off" spellcheck="false" placeholder="Type a company or ticker…" aria-label="Company guess" aria-autocomplete="list" aria-controls="sug" disabled>
-      <ul class="sug" id="sug" role="listbox" hidden></ul>
-    </div>
-    <button class="go" id="go" disabled>Guess</button>
-  </div>
-  <div class="under"><div class="dots" id="dots"></div><span id="left">6 guesses</span><button class="skip" id="skip" disabled>Skip &amp; reveal hint</button></div>
-  <ul class="glist" id="glist"></ul>
-</section>
-
 <style>
-.result{margin-top:14px;padding:22px;text-align:center}
+.result{padding:22px;text-align:center}
 .result h2{margin:2px 0 4px;font-size:clamp(26px,6vw,36px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
 .result .verdict{font-weight:800;font-size:14px}
 .result .verdict.w{color:var(--up)}.result .verdict.l{color:var(--dn)}
@@ -140,10 +119,48 @@ nav{display:flex;gap:6px;flex-wrap:wrap}
 .next{margin-top:14px;font-size:14px;color:var(--mute)}
 .next b{color:var(--ink);font-size:18px}
 </style>
+<div class="colR">
 <section class="card result" id="result" hidden aria-live="polite"></section>
-
+<section class="card hints" id="hints" aria-label="Hints"></section>
+<section class="card gcard" id="gcard" hidden><h3>Your guesses</h3><ul class="glist" id="glist"></ul></section>
+</div>
+</main>
 <p class="muted" style="font-size:13px;text-align:center;margin-top:22px" id="foot">A new company every day at midnight, local time.</p>
 </div>
+<style>
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:22px max(4vw,14px) calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to bottom,transparent,var(--bg) 22px)}
+.dock .in{max-width:720px;margin:0 auto;padding:12px;border-radius:22px;background:var(--card);border:1px solid var(--line);box-shadow:0 -6px 40px light-dark(rgba(120,60,20,.16),rgba(0,0,0,.5))}
+.row{display:flex;gap:8px}
+.box{position:relative;flex:1}
+#q{width:100%;font:inherit;font-size:17px;font-weight:600;padding:13px 16px;border-radius:15px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:52px}
+#q:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 18%,transparent)}
+#q::placeholder{color:var(--mute);font-weight:500}
+.go{border:0;border-radius:15px;background:var(--ink);color:var(--bg);font-weight:800;padding:0 22px;min-height:52px}
+.go:disabled{opacity:.4;cursor:default}
+.sug{position:absolute;left:0;right:0;bottom:calc(100% + 10px);z-index:5;list-style:none;margin:0;padding:6px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:0 -10px 40px rgba(0,0,0,.2);max-height:min(330px,45vh);overflow:auto;display:flex;flex-direction:column}
+.sug li{padding:11px 12px;border-radius:12px;display:flex;justify-content:space-between;gap:10px;cursor:pointer}
+.sug li[aria-selected=true],.sug li:hover{background:var(--chip)}
+.sug .tk{color:var(--mute);font-weight:700;font-size:13px;white-space:nowrap}
+.under{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding:0 2px;font-size:14px;color:var(--mute);gap:10px}
+.skip{background:none;border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-weight:700;font-size:13px;min-height:36px;white-space:nowrap}
+.dots{display:flex;gap:6px;align-items:center}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.dot.dx{background:var(--dn)}.dot.ds{background:var(--mute)}.dot.dw{background:var(--up)}
+.dots span#left{margin-left:6px;white-space:nowrap}
+.kbd{font-size:12px;color:var(--mute);font-weight:600}
+@media(max-width:520px){.kbd{display:none}.go{padding:0 16px}.hide-xs{display:none}.dock .in{padding:10px}}
+@media(max-width:600px){.show-s{display:inline!important}}
+</style>
+<section class="dock" id="play" aria-label="Make a guess"><div class="in">
+  <div class="row">
+    <div class="box">
+      <input id="q" type="text" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="Guess a company or ticker…" aria-label="Company guess" aria-autocomplete="list" aria-controls="sug" disabled>
+      <ul class="sug" id="sug" role="listbox" hidden></ul>
+    </div>
+    <button class="go" id="go" disabled>Guess</button>
+  </div>
+  <div class="under"><div class="dots"><span id="dots" class="dots"></span><span id="left">6 guesses left</span></div><span class="kbd">Just start typing · ↑↓ to pick · Enter to guess</span><button class="skip" id="skip" disabled>Skip<span class="hide-xs"> &amp; reveal hint</span></button></div>
+</div></section>
 
 <style>
 dialog{border:0;border-radius:24px;padding:0;background:var(--card);color:var(--ink);width:min(520px,calc(100vw - 24px));max-height:calc(100vh - 40px);box-shadow:0 30px 80px rgba(0,0,0,.35)}
@@ -162,7 +179,7 @@ dialog::backdrop{background:rgba(20,10,5,.45)}
 .bar i.hi{background:var(--up);color:#fff}
 .arch{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:55vh;overflow:auto}
 .arch button{width:100%;display:flex;justify-content:space-between;gap:10px;border:1px solid var(--line);background:var(--bg);border-radius:13px;padding:11px 14px;font-weight:700;text-align:left}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
+.toast{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
 </style>
 <dialog id="help"><div class="dh"><h3>How to play</h3><button class="x" data-close aria-label="Close">✕</button></div><div class="db">
 <p>Every day there’s one mystery company. You see its share price chart and the time frame — no name, no price level.</p>
@@ -338,7 +355,7 @@ function render(){
   }).join('');
   const off = state.done;
   $('q').disabled = off; $('skip').disabled = off || used >= MAXG - 1; $('go').disabled = off;
-  $('play').querySelector('.row').hidden = off; $('skip').hidden = off;
+  $('play').hidden = off; document.body.classList.toggle('over', off); $('gcard').hidden = !state.guesses.length;
   $('fullBtn').hidden = !off;
   $('fullBtn').textContent = state.full ? 'Show puzzle window' : 'Show full history';
   renderResult(); drawChart();
@@ -356,7 +373,9 @@ function submit(t){
   if(t === state.co.t){ state.done = true; state.won = true; }
   else if(state.guesses.length >= MAXG){ state.done = true; }
   save(); $('q').value = ''; closeSug(); render();
-  if(state.done) $('result').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  if(state.done){ $('result').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+  const fresh = document.querySelector('.hint.new'); if(fresh) fresh.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  if(finePointer) $('q').focus();
 }
 
 // autocomplete
@@ -459,6 +478,13 @@ document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click'
 }));
 document.querySelectorAll('dialog').forEach(d => { d.addEventListener('click', e => { if(e.target === d || e.target.closest('[data-close]')) d.close(); }); });
 $('archList').addEventListener('click', e => { const b = e.target.closest('button'); if(b){ $('archive').close(); loadDaily(+b.dataset.n); window.scrollTo({ top: 0, behavior: 'smooth' }); } });
+const finePointer = matchMedia('(pointer:fine)').matches;
+document.addEventListener('keydown', e => {
+  if(state.done || $('q').disabled || e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1) return;
+  if(document.activeElement === $('q') || document.querySelector('dialog[open]')) return;
+  $('q').focus();
+});
+document.querySelectorAll('dialog').forEach(d => d.addEventListener('close', () => { if(finePointer && !state.done) $('q').focus(); }));
 let tt; function toast(m){ const t = $('toast'); t.textContent = m; t.style.opacity = 1; clearTimeout(tt); tt = setTimeout(() => t.style.opacity = 0, 1800); }
 
 // ---------- boot ----------
@@ -471,6 +497,7 @@ let tt; function toast(m){ const t = $('toast'); t.textContent = m; t.style.opac
     BANK = data.companies; W0 = Date.parse(data.week0 + 'T00:00:00Z'); BANK.forEach(c => byT[c.t] = c);
     $('foot').textContent = `A new company every day at midnight, local time · ${BANK.length} companies in the bank · prices to ${fmtDay(new Date(Date.parse(data.asof + 'T00:00:00Z')))}`;
     lastToday = todayNum(); loadDaily(lastToday);
+    if(finePointer && store.get('ph-seen', false)) $('q').focus();
     if(!store.get('ph-seen', false)){ store.set('ph-seen', true); $('help').showModal(); }
   }catch(err){ $('tf').textContent = 'Couldn’t load the company bank. Refresh to try again.'; console.error(err); }
 })();
